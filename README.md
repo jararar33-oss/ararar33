@@ -2,7 +2,7 @@
 
 아름 님의 하루를 정리하는 개인 대시보드를 **홈 화면에 설치하는 웹앱(PWA)** 으로 올려 둔 저장소입니다.
 
-- 공개 페이지: https://jararar33-oss.github.io/nana-office/
+- 공개 페이지: https://jararar33-oss.github.io/ararar33/
 - 민감 정보(연락처·메일 주소·상세 주소·운송장·주문번호·사번·가족 실명 등)는 배포 전에 모두 지우거나 가린 **공개용 요약본**입니다.
 - 검색엔진 노출을 막아 두었습니다(`robots.txt`, `noindex`).
 

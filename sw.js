@@ -1,5 +1,5 @@
 /* 나나 비서실 PWA — 네트워크 우선, 실패하면 캐시 */
-const CACHE = "nana-office-v2";
+const CACHE = "nana-office-v3";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (e) => {
