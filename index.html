@@ -266,8 +266,8 @@ main{padding-top:6px}
 .fb-st{margin-left:auto;font-size:10.5px;font-weight:800;color:#B45A12;background:var(--orange-soft);
   border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
 
-.fm-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
-@media(max-width:560px){.fm-wrap{grid-template-columns:1fr}}
+.fm-wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.fm-wrap{grid-template-columns:1fr}}
 .fm-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;
   padding:14px 13px 12px;box-shadow:0 6px 16px rgba(140,100,70,.06);overflow:hidden}
 .fm-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:#F7B072}
@@ -1430,7 +1430,7 @@ const DASHBOARD_DATA = {
           "휴식중"
         ],
         "mood": "열일중",
-        "energy": 82,
+        "energy": 80,
         "stats": [
           [
             "체력",
@@ -1668,7 +1668,7 @@ const DASHBOARD_DATA = {
     (FB.members || []).forEach(function (m) {
       o.members[m.id] = {
         mood: m.mood || "",
-        energy: typeof m.energy === "number" ? m.energy : 80,
+        energy: typeof m.energy === "number" ? Math.round(m.energy / 5) * 5 : 80,
         memo: "", missions: {}, stamps: 0
       };
     });
@@ -1688,7 +1688,7 @@ const DASHBOARD_DATA = {
       if (typeof s.stamps === "number" && s.stamps >= 0) st.members[id].stamps = Math.min(999, Math.floor(s.stamps));
       if (!sameDay) return;
       if (typeof s.mood === "string") st.members[id].mood = s.mood;
-      if (typeof s.energy === "number") st.members[id].energy = Math.max(0, Math.min(100, s.energy));
+      if (typeof s.energy === "number") st.members[id].energy = Math.max(0, Math.min(100, Math.round(s.energy / 5) * 5));
       if (s.missions && typeof s.missions === "object") st.members[id].missions = s.missions;
     });
     return st;
@@ -1746,7 +1746,7 @@ const DASHBOARD_DATA = {
   }
   function famCard(m) {
     const st = famM(m.id);
-    const energy = typeof st.energy === "number" ? st.energy : 80;
+    const energy = typeof st.energy === "number" ? Math.round(st.energy / 5) * 5 : 80;
     return '<article class="fm-card t-' + esc(m.tone || "orange") + '" data-fam="' + esc(m.id) + '">' +
       '<div class="fm-top"><span class="fm-av">' + (FAM_AVATAR[m.id] || "") + '</span>' +
       '<span class="fm-id"><span class="fm-name">' + esc(m.name) + (m.lv ? "<em>" + esc(m.lv) + "</em>" : "") + '</span>' +
