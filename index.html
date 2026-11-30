@@ -1848,7 +1848,7 @@ const DASHBOARD_DATA = {
     $$("[data-jb-presets]").forEach(function (el) { el.innerHTML = jbPresetHTML(); });
   }
   function jbRenderSaved() {
-    $$("[data-jb-list]").forEach(function (el) { el.innerHTML = jbSavedHTML(); });
+    $$("[data-jb-saved]").forEach(function (el) { el.innerHTML = jbSavedHTML(); });
   }
   function jbRenderNow() {
     const label = jbLabel(jbNow);
@@ -1925,7 +1925,7 @@ const DASHBOARD_DATA = {
       '<button type="button" class="jb-btn2" data-jb-open>플레이어 열기</button></div>' +
       '<form class="jb-form" autocomplete="off"><input class="jb-url" type="text" placeholder="' + esc(JB.placeholder || "유튜브 링크 또는 영상 ID") + '" aria-label="유튜브 링크"><button class="jb-go" type="submit">재생</button></form>' +
       '<div class="jb-presets" data-jb-presets></div>' +
-      '<div class="jb-listwrap"><span class="jb-sub">내 플레이리스트</span><ul class="jb-list" data-jb-list></ul></div>' +
+      '<div class="jb-listwrap"><span class="jb-sub">내 플레이리스트</span><ul class="jb-list" data-jb-saved></ul></div>' +
       '<div class="jb-openrow"><a class="jb-openlink" href="https://www.youtube.com/" target="_blank" rel="noopener">유튜브 앱으로 열기 ↗</a>' +
       '<span class="jb-hint">' + esc(JB.hint || "") + "</span></div>" +
       "</div></section>";
