@@ -1480,20 +1480,7 @@ const DASHBOARD_DATA = {
             71
           ]
         ],
-        "missions": [
-          [
-            "m1",
-            "아이들 하원 챙기기"
-          ],
-          [
-            "m2",
-            "설거지 담당"
-          ],
-          [
-            "m3",
-            "주말 나들이 정하기"
-          ]
-        ],
+        "missions": [],
         "stampable": false,
         "memoLabel": "오늘의 한마디",
         "memoPlaceholder": "예) 오늘은 내가 저녁 할게"
@@ -1530,16 +1517,24 @@ const DASHBOARD_DATA = {
         ],
         "missions": [
           [
-            "m1",
-            "숙제 끝내기"
+            "bag",
+            "가방걸기"
           ],
           [
-            "m2",
-            "가방 챙기기"
+            "clothes",
+            "옷걸기"
           ],
           [
-            "m3",
-            "플립클립 1편 만들기"
+            "wash",
+            "씻기"
+          ],
+          [
+            "homework",
+            "숙제"
+          ],
+          [
+            "milktea",
+            "밀크티"
           ]
         ],
         "stampable": true,
@@ -1578,16 +1573,24 @@ const DASHBOARD_DATA = {
         ],
         "missions": [
           [
-            "m1",
-            "숙제 끝내기"
+            "bag",
+            "가방걸기"
           ],
           [
-            "m2",
-            "준비물 챙기기"
+            "clothes",
+            "옷걸기"
           ],
           [
-            "m3",
-            "동화책 10분 읽기"
+            "wash",
+            "씻기"
+          ],
+          [
+            "homework",
+            "숙제"
+          ],
+          [
+            "milktea",
+            "밀크티"
           ]
         ],
         "stampable": true,
@@ -1686,6 +1689,22 @@ const DASHBOARD_DATA = {
   };
   function statusMeta(v) { return STATUS_META[v] || { ic: "", cls: "s-none" }; }
 
+  /* 미션 정의 — 저장 키(data-miss 값)의 유일한 기준. 키가 바뀌면 옛 저장값은 버린다 */
+  function famMember(id) {
+    const list = FB.members || [];
+    for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function famMissionKeys(m) {
+    return (m && m.missions ? m.missions : []).map(function (x) { return x[0]; });
+  }
+  function famMissionsClean(m, saved) {
+    const out = {}, keys = famMissionKeys(m);
+    if (!saved || typeof saved !== "object") return out;
+    keys.forEach(function (k) { if (saved[k] === true) out[k] = true; });
+    return out;
+  }
+
   function famDefault() {
     const o = { date: D.meta.dateKey || "", members: {}, note: "" };
     (FB.members || []).forEach(function (m) {
@@ -1712,7 +1731,7 @@ const DASHBOARD_DATA = {
       if (!sameDay) return;
       if (typeof s.status === "string") st.members[id].status = s.status;
       if (typeof s.energy === "number") st.members[id].energy = Math.max(0, Math.min(100, Math.round(s.energy / 5) * 5));
-      if (s.missions && typeof s.missions === "object") st.members[id].missions = s.missions;
+      if (s.missions && typeof s.missions === "object") st.members[id].missions = famMissionsClean(famMember(id), s.missions);
     });
     (FB.members || []).forEach(function (m) {
       const sm = st.members[m.id];
@@ -2350,7 +2369,8 @@ const DASHBOARD_DATA = {
     if (!miss) return;
     const st = famM(miss.getAttribute("data-miss"));
     st.missions = st.missions || {};
-    st.missions[miss.getAttribute("data-val")] = !!miss.checked;
+    const key = miss.getAttribute("data-val");
+    if (miss.checked) st.missions[key] = true; else delete st.missions[key];
     famSave();
     const lab = miss.closest(".fm-miss");
     if (lab) lab.classList.toggle("done", miss.checked);
