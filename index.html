@@ -289,6 +289,14 @@ main{padding-top:6px}
 .fm-chip .ic{font-size:12px;line-height:1}
 .fm-chip:hover{border-color:var(--line2)}
 .fm-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.fm-shift-chips{display:flex;flex-wrap:wrap;gap:5px}
+.fm-chip.fm-shift{border-style:dashed}
+.fm-chip.fm-shift.on{border-style:solid}
+.fm-chip.fm-shift.sh-day.on{background:#D9761B;border-color:#D9761B}
+.fm-chip.fm-shift.sh-night.on{background:#3A4A6B;border-color:#3A4A6B}
+.fm-chip.fm-shift.sh-am.on{background:#D9761B;border-color:#D9761B}
+.fm-chip.fm-shift.sh-pm.on{background:#7A5FA8;border-color:#7A5FA8}
+.fm-shift-who{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.02em}
 .fm-sub{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:4px}
 .fm-mw{margin-bottom:9px}
 .fm-mlist{display:grid;gap:2px}
@@ -1404,6 +1412,12 @@ const DASHBOARD_DATA = {
           "휴무"
         ],
         "status": "출근",
+        "shifts": [
+          "오전알바",
+          "오후알바"
+        ],
+        "shift": "",
+        "shiftLabel": "오늘 알바",
         "missions": [],
         "stampable": false,
         "memoLabel": "한 줄 메모",
@@ -1422,6 +1436,12 @@ const DASHBOARD_DATA = {
           "휴무"
         ],
         "status": "출근",
+        "shifts": [
+          "주간",
+          "야간"
+        ],
+        "shift": "주간",
+        "shiftLabel": "근무 조",
         "missions": [],
         "stampable": false,
         "memoLabel": "오늘의 한마디",
@@ -1600,6 +1620,7 @@ const DASHBOARD_DATA = {
     (FB.members || []).forEach(function (m) {
       o.members[m.id] = {
         status: m.status || "",
+        shift: m.shift || "",
         memo: "", missions: {}, stamps: 0
       };
     });
@@ -1619,12 +1640,14 @@ const DASHBOARD_DATA = {
       if (typeof s.stamps === "number" && s.stamps >= 0) st.members[id].stamps = Math.min(999, Math.floor(s.stamps));
       if (!sameDay) return;
       if (typeof s.status === "string") st.members[id].status = s.status;
+      if (typeof s.shift === "string") st.members[id].shift = s.shift;
       if (s.missions && typeof s.missions === "object") st.members[id].missions = famMissionsClean(famMember(id), s.missions);
     });
     (FB.members || []).forEach(function (m) {
       const sm = st.members[m.id];
       if (!sm) return;
       if ((m.statuses || []).indexOf(sm.status) < 0) sm.status = m.status || "";
+      if (m.shifts && m.shifts.length && sm.shift && m.shifts.indexOf(sm.shift) < 0) sm.shift = m.shift || "";
     });
     return st;
   }
@@ -1647,6 +1670,21 @@ const DASHBOARD_DATA = {
       return '<button type="button" class="fm-chip ' + meta.cls + (on ? " on" : "") + '" data-status="' + esc(m.id) + '" data-val="' + esc(x) + '" aria-pressed="' + on + '">' +
         (meta.ic ? '<span class="ic" aria-hidden="true">' + meta.ic + "</span>" : "") + esc(x) + "</button>";
     }).join("");
+  }
+  const SHIFT_ICON = { "주간": "☀️", "야간": "🌙", "오전알바": "🌅", "오후알바": "🌆" };
+  const SHIFT_TONE = { "주간": "sh-day", "야간": "sh-night", "오전알바": "sh-am", "오후알바": "sh-pm" };
+  function famShiftChips(m) {
+    if (!m.shifts || !m.shifts.length) return "";
+    const cur = famM(m.id).shift;
+    return '<div class="fm-mood fm-shift" role="group" aria-label="' + esc(m.name) + ' ' + esc(m.shiftLabel || "근무 조") + '">' +
+      '<span class="fm-sub fm-mood-h">' + esc(m.shiftLabel || "근무 조") + '</span>' +
+      '<div class="fm-shift-chips">' +
+      m.shifts.map(function (x) {
+        const on = x === cur;
+        return '<button type="button" class="fm-chip fm-shift ' + (SHIFT_TONE[x] || "sh-day") + (on ? " on" : "") +
+          '" data-shift="' + esc(m.id) + '" data-val="' + esc(x) + '" aria-pressed="' + on + '">' +
+          '<span class="ic" aria-hidden="true">' + (SHIFT_ICON[x] || "✓") + '</span>' + esc(x) + "</button>";
+      }).join("") + "</div></div>";
   }
   function famMissions(m) {
     if (!m.missions || !m.missions.length) return "";
@@ -1677,6 +1715,7 @@ const DASHBOARD_DATA = {
       '<span class="fm-title">' + esc(m.title) + "</span></span></div>" +
       '<div class="fm-mood" role="group" aria-label="' + esc(m.name) + ' 오늘의 동선">' +
       '<span class="fm-sub fm-mood-h">오늘의 동선</span>' + famChips(m) + "</div>" +
+      famShiftChips(m) +
       famMissions(m) + famStamps(m) + famMemo(m) + "</article>";
   }
   function familyStatusHTML() {
@@ -2164,13 +2203,32 @@ const DASHBOARD_DATA = {
       famSave();
       const card = moodBtn.closest(".fm-card");
       if (card) {
-        $$(".fm-chip", card).forEach(function (b) {
+        $$(".fm-chip:not(.fm-shift)", card).forEach(function (b) {
           const on = b === moodBtn;
           b.classList.toggle("on", on);
           b.setAttribute("aria-pressed", String(on));
         });
       }
       toast(val + " · 상태를 저장했어요");
+      return;
+    }
+    const shiftBtn = t.closest("[data-shift]");
+    if (shiftBtn) {
+      const id = shiftBtn.getAttribute("data-shift");
+      const val = shiftBtn.getAttribute("data-val") || "";
+      const cur = famM(id).shift;
+      const next = cur === val ? "" : val;   /* 고른 것을 다시 누르면 선택 해제(둘 다 아닌 날) */
+      famM(id).shift = next;
+      famSave();
+      const card = shiftBtn.closest(".fm-card");
+      if (card) {
+        $$(".fm-chip.fm-shift", card).forEach(function (b) {
+          const on = !!next && b === shiftBtn;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+      }
+      toast(next ? next + " · 저장했어요" : "선택을 해제했어요");
       return;
     }
     const stampBtn = t.closest("[data-stamp]");
