@@ -260,9 +260,22 @@ main{padding-top:6px}
 .fb-chip:hover{border-color:var(--line2);transform:translateY(-1px);box-shadow:0 6px 14px rgba(140,100,70,.08)}
 .fb-av{width:30px;height:30px;flex:0 0 auto;border-radius:50%;overflow:hidden;display:block;background:#FFF3E6}
 .fb-av svg{display:block;width:100%;height:100%}
-.fb-t{display:grid;min-width:0}
+.fb-t{display:grid;min-width:0;gap:2px}
 .fb-t b{font-size:12px;line-height:1.25}
-.fb-t em{font-style:normal;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-bd{justify-self:start;display:inline-flex;align-items:center;gap:3px;border:1px solid transparent;
+  border-radius:999px;padding:1px 8px 1px 6px;font-style:normal;font-size:10.5px;font-weight:800;
+  line-height:1.55;white-space:nowrap;max-width:100%}
+.fb-bd .ic{font-size:10.5px;line-height:1}
+.fb-bd.s-work{background:var(--sky-soft);color:#2E6A94;border-color:#CFE3F2}
+.fb-bd.s-offwork{background:var(--lilac-soft);color:#6A4E9A;border-color:#DFD3F4}
+.fb-bd.s-home{background:var(--mint-soft);color:#2F7561;border-color:#C8E8DB}
+.fb-bd.s-rest{background:var(--gray-soft);color:#6E6470;border-color:#E2DBE1}
+.fb-bd.s-wake{background:var(--orange-soft);color:#B45A12;border-color:#FBDCC0}
+.fb-bd.s-school{background:var(--sky-soft);color:#2E6A94;border-color:#CFE3F2}
+.fb-bd.s-center{background:var(--lilac-soft);color:#6A4E9A;border-color:#DFD3F4}
+.fb-bd.s-moving{background:#FFF4DE;color:#9A6A0B;border-color:#F4E0B4}
+.fb-bd.s-taekwondo{background:var(--pink-soft);color:#A8495F;border-color:#F6D2DC}
+.fb-bd.s-none{background:#FAF7F9;color:var(--muted);border-style:dashed;border-color:#DED5DC}
 .fb-st{margin-left:auto;font-size:10.5px;font-weight:800;color:#B45A12;background:var(--orange-soft);
   border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
 
@@ -282,9 +295,12 @@ main{padding-top:6px}
 .fm-name em{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--ink);
   border-radius:6px;padding:1px 6px;letter-spacing:0}
 .fm-title{font-size:11.5px;color:var(--ink2);line-height:1.35;margin-top:1px}
-.fm-mood{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
-.fm-chip{border:1px solid var(--line);background:#FFFDFA;border-radius:999px;padding:4px 9px;
-  font-size:11.5px;font-weight:600;color:var(--ink2);cursor:pointer;transition:.14s}
+.fm-mood{display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;margin-bottom:9px}
+.fm-mood-h{flex:0 0 100%;margin:0 0 1px}
+.fm-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#FFFDFA;
+  border-radius:999px;padding:4px 10px 4px 8px;font-size:11.5px;font-weight:600;color:var(--ink2);
+  cursor:pointer;transition:.14s;line-height:1.45}
+.fm-chip .ic{font-size:12px;line-height:1}
 .fm-chip:hover{border-color:var(--line2)}
 .fm-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .fm-sub{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:4px}
@@ -1410,8 +1426,8 @@ const DASHBOARD_DATA = {
   },
   "familyboard": {
     "title": "우리 가족 상태창",
-    "desc": "엄마 · 아빠 · 시니 · 가니의 오늘",
-    "hint": "기분·미션·도장·메모는 이 기기에 저장돼요",
+    "desc": "엄마 · 아빠 · 시니 · 가니의 오늘 동선",
+    "hint": "지금 어디에 있는지 눌러 두면 이 기기에 저장돼요",
     "note": {
       "label": "오늘의 가족 메모",
       "placeholder": "예) 저녁엔 다 같이 떡볶이 🍜 · 내일은 시니 발표날"
@@ -1423,13 +1439,13 @@ const DASHBOARD_DATA = {
         "tone": "orange",
         "lv": "Lv.9",
         "title": "워킹맘 · 호이냥 블로거 · 체험단 프로",
-        "moods": [
-          "풀충전",
-          "달달구리 필요",
-          "열일중",
-          "휴식중"
+        "statuses": [
+          "출근",
+          "퇴근",
+          "집",
+          "휴무"
         ],
-        "mood": "열일중",
+        "status": "출근",
         "energy": 80,
         "stats": [
           [
@@ -1456,13 +1472,13 @@ const DASHBOARD_DATA = {
         "tone": "sky",
         "lv": "Lv.9",
         "title": "우리집 든든한 기둥 · 주말 요리 담당",
-        "moods": [
-          "든든모드",
-          "피곤",
-          "설거지 요정",
-          "주말 대기"
+        "statuses": [
+          "출근",
+          "퇴근",
+          "집",
+          "휴무"
         ],
-        "mood": "든든모드",
+        "status": "출근",
         "energy": null,
         "stats": [
           [
@@ -1502,13 +1518,14 @@ const DASHBOARD_DATA = {
         "tone": "lilac",
         "lv": "Lv.4",
         "title": "초4 · 플립클립 애니메이터 · 로블록스 크리에이터",
-        "moods": [
-          "신남",
-          "집중",
-          "심심",
-          "졸림"
+        "statuses": [
+          "기상",
+          "학교",
+          "센터",
+          "집",
+          "집가는길"
         ],
-        "mood": "신남",
+        "status": "학교",
         "energy": null,
         "stats": [
           [
@@ -1548,13 +1565,14 @@ const DASHBOARD_DATA = {
         "tone": "pink",
         "lv": "Lv.2",
         "title": "초2 · 로블록스 모험가 · 우리집 귀요미",
-        "moods": [
-          "방긋",
-          "뿌듯",
-          "장난",
-          "졸려"
+        "statuses": [
+          "기상",
+          "학교",
+          "태권도",
+          "센터",
+          "집"
         ],
-        "mood": "방긋",
+        "status": "학교",
         "energy": null,
         "stats": [
           [
@@ -1663,11 +1681,25 @@ const DASHBOARD_DATA = {
   try { localStorage.setItem("__nana_fam", "1"); localStorage.removeItem("__nana_fam"); }
   catch (e) { famCanStore = false; }
 
+  /* 오늘 동선 상태 — 버튼 이름 그대로, 아이콘·색만 붙인다 */
+  const STATUS_META = {
+    "출근": { ic: "💼", cls: "s-work" },
+    "퇴근": { ic: "🌇", cls: "s-offwork" },
+    "집": { ic: "🏠", cls: "s-home" },
+    "휴무": { ic: "🌴", cls: "s-rest" },
+    "기상": { ic: "☀️", cls: "s-wake" },
+    "학교": { ic: "🏫", cls: "s-school" },
+    "센터": { ic: "🏢", cls: "s-center" },
+    "집가는길": { ic: "🚶", cls: "s-moving" },
+    "태권도": { ic: "🥋", cls: "s-taekwondo" }
+  };
+  function statusMeta(v) { return STATUS_META[v] || { ic: "", cls: "s-none" }; }
+
   function famDefault() {
     const o = { date: D.meta.dateKey || "", members: {}, note: "" };
     (FB.members || []).forEach(function (m) {
       o.members[m.id] = {
-        mood: m.mood || "",
+        status: m.status || "",
         energy: typeof m.energy === "number" ? Math.round(m.energy / 5) * 5 : 80,
         memo: "", missions: {}, stamps: 0
       };
@@ -1687,9 +1719,14 @@ const DASHBOARD_DATA = {
       if (typeof s.memo === "string") st.members[id].memo = s.memo;
       if (typeof s.stamps === "number" && s.stamps >= 0) st.members[id].stamps = Math.min(999, Math.floor(s.stamps));
       if (!sameDay) return;
-      if (typeof s.mood === "string") st.members[id].mood = s.mood;
+      if (typeof s.status === "string") st.members[id].status = s.status;
       if (typeof s.energy === "number") st.members[id].energy = Math.max(0, Math.min(100, Math.round(s.energy / 5) * 5));
       if (s.missions && typeof s.missions === "object") st.members[id].missions = s.missions;
+    });
+    (FB.members || []).forEach(function (m) {
+      const sm = st.members[m.id];
+      if (!sm) return;
+      if ((m.statuses || []).indexOf(sm.status) < 0) sm.status = m.status || "";
     });
     return st;
   }
@@ -1699,17 +1736,18 @@ const DASHBOARD_DATA = {
     try { localStorage.setItem(FAM_KEY, JSON.stringify(famState)); } catch (e) {}
   }
   function famM(id) {
-    if (!famState.members[id]) famState.members[id] = { mood: "", energy: 80, memo: "", missions: {}, stamps: 0 };
+    if (!famState.members[id]) famState.members[id] = { status: "", energy: 80, memo: "", missions: {}, stamps: 0 };
     return famState.members[id];
   }
   function famStampTotal() {
     return (FB.members || []).reduce(function (a, m) { return a + (famM(m.id).stamps || 0); }, 0);
   }
   function famChips(m) {
-    const cur = famM(m.id).mood;
-    return (m.moods || []).map(function (x) {
-      const on = x === cur;
-      return '<button type="button" class="fm-chip' + (on ? " on" : "") + '" data-mood="' + esc(m.id) + '" data-val="' + esc(x) + '" aria-pressed="' + on + '">' + esc(x) + "</button>";
+    const cur = famM(m.id).status;
+    return (m.statuses || []).map(function (x) {
+      const on = x === cur, meta = statusMeta(x);
+      return '<button type="button" class="fm-chip' + (on ? " on" : "") + '" data-status="' + esc(m.id) + '" data-val="' + esc(x) + '" aria-pressed="' + on + '">' +
+        (meta.ic ? '<span class="ic" aria-hidden="true">' + meta.ic + "</span>" : "") + esc(x) + "</button>";
     }).join("");
   }
   function famStats(m) {
@@ -1751,7 +1789,8 @@ const DASHBOARD_DATA = {
       '<div class="fm-top"><span class="fm-av">' + (FAM_AVATAR[m.id] || "") + '</span>' +
       '<span class="fm-id"><span class="fm-name">' + esc(m.name) + (m.lv ? "<em>" + esc(m.lv) + "</em>" : "") + '</span>' +
       '<span class="fm-title">' + esc(m.title) + "</span></span></div>" +
-      '<div class="fm-mood" role="group" aria-label="' + esc(m.name) + ' 기분">' + famChips(m) + "</div>" +
+      '<div class="fm-mood" role="group" aria-label="' + esc(m.name) + ' 오늘의 동선">' +
+      '<span class="fm-sub fm-mood-h">오늘의 동선</span>' + famChips(m) + "</div>" +
       (typeof m.energy === "number"
         ? '<div class="fm-energy"><div class="fm-eh"><span>오늘의 에너지</span><b data-energy-view="' + esc(m.id) + '">' + energy + "%</b></div>" +
           '<input type="range" min="0" max="100" step="5" value="' + energy + '" data-energy="' + esc(m.id) + '" aria-label="오늘의 에너지"></div>'
@@ -1772,9 +1811,14 @@ const DASHBOARD_DATA = {
   function famBarHTML() {
     const chips = (FB.members || []).map(function (m) {
       const st = famM(m.id);
-      return '<button type="button" class="fb-chip" data-fam-chip="' + esc(m.id) + '">' +
+      const val = st.status || "";
+      const meta = STATUS_META[val];
+      const badge = meta
+        ? '<em class="fb-bd ' + meta.cls + '"><span class="ic" aria-hidden="true">' + meta.ic + "</span>" + esc(val) + "</em>"
+        : '<em class="fb-bd s-none">상태 선택 전</em>';
+      return '<button type="button" class="fb-chip" data-fam-chip="' + esc(m.id) + '" aria-label="' + esc(m.name) + (val ? " " + esc(val) : "") + ' · 상태창 열기">' +
         '<span class="fb-av">' + (FAM_AVATAR[m.id] || "") + '</span>' +
-        '<span class="fb-t"><b>' + esc(m.name) + "</b><em>" + esc(st.mood || m.mood || "") + "</em></span>" +
+        '<span class="fb-t"><b>' + esc(m.name) + "</b>" + badge + "</span>" +
         (m.stampable ? '<span class="fb-st">' + (st.stamps || 0) + "</span>" : "") + "</button>";
     }).join("");
     return '<div class="fb-h"><b>👨‍👩‍👧‍👧 우리 가족</b><span>' + esc(FB.hint || "") + '</span>' +
@@ -2255,11 +2299,11 @@ const DASHBOARD_DATA = {
     const t = e.target;
     if (!t || !t.closest) return;
     if (t.closest("[data-fam-open],[data-fam-chip]")) { jump("famstatus"); return; }
-    const moodBtn = t.closest("[data-mood]");
+    const moodBtn = t.closest("[data-status]");
     if (moodBtn) {
-      const id = moodBtn.getAttribute("data-mood");
+      const id = moodBtn.getAttribute("data-status");
       const val = moodBtn.getAttribute("data-val") || "";
-      famM(id).mood = val;
+      famM(id).status = val;
       famSave();
       const card = moodBtn.closest(".fm-card");
       if (card) {
@@ -2270,7 +2314,7 @@ const DASHBOARD_DATA = {
         });
       }
       if (famBar) famBar.innerHTML = famBarHTML();
-      toast(val + " · 기분을 저장했어요");
+      toast(val + " · 상태를 저장했어요");
       return;
     }
     const stampBtn = t.closest("[data-stamp]");
