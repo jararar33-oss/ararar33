@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="application-name" content="나나 비서실">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="나나 비서실">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#FFF8F1">
+<meta name="description" content="아름 님의 하루를 정리하는 나나 비서실 대시보드">
+<title>나나 비서실 · 아름 님</title>
+<style>
+
+:root{
+  --bg:#FFF8F1; --card:#FFFFFF; --ink:#3B3237; --ink2:#5B4F57; --muted:#93868E;
+  --line:#F1E3D7; --line2:#E8D3C1;
+  --orange:#F58220; --orange-2:#FFB067; --orange-soft:#FFF0E1;
+  --mint:#3E8C77; --mint-soft:#E4F4EE;
+  --sky:#3E7CA8; --sky-soft:#E6F1FA;
+  --lilac:#7A5FA8; --lilac-soft:#F0EAFB;
+  --pink:#C15C77; --pink-soft:#FDE9EF;
+  --gray:#7C7280; --gray-soft:#F1EDF0;
+  --shadow:0 12px 30px rgba(140,100,70,.09);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  font-size:15px; line-height:1.55; letter-spacing:-.01em; word-break:keep-all;
+  background-image:radial-gradient(1200px 500px at 50% -160px,#FFFDF7 0%,#FFF8F1 60%,#FFF4EA 100%);
+}
+.page{max-width:1060px;margin:0 auto;padding:22px 16px 64px}
+h1,h2,h3,p,dl,dd{margin:0}
+button{font:inherit;color:inherit}
+
+/* 헤더 */
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.hdr-id{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:44px;height:44px;flex:0 0 auto;border-radius:14px;background:linear-gradient(150deg,#FFB067,#F58220);
+  display:grid;place-items:center;box-shadow:0 6px 14px rgba(245,130,32,.28)}
+.hdr h1{font-size:clamp(19px,4.6vw,25px);letter-spacing:-.03em;line-height:1.2}
+.hdr .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.stamp{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:7px 13px;font-size:12.5px;color:var(--ink2);box-shadow:0 2px 8px rgba(140,100,70,.05)}
+.stamp .dot{width:7px;height:7px;border-radius:50%;background:#5CC08D;box-shadow:0 0 0 3px rgba(92,192,141,.18)}
+
+/* 인사 + 날씨 */
+.hellowrap{display:grid;grid-template-columns:1.15fr .85fr;gap:10px;margin-bottom:14px}
+@media(max-width:720px){.hellowrap{grid-template-columns:1fr}}
+.hello{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow)}
+.hello b{display:block;font-size:16px;letter-spacing:-.02em;margin-bottom:4px}
+.hello p{font-size:13px;color:var(--ink2)}
+.hello .next{margin-top:8px;font-size:12.5px;color:#BE6412;font-weight:600}
+.weather{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.weather .wtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.weather .wnow{font-size:19px;font-weight:700;letter-spacing:-.02em}
+.weather .wplace{font-size:12.5px;color:var(--muted)}
+.weather ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px;font-size:12.5px;color:var(--ink2)}
+.weather ul li::before{content:"·";color:var(--orange-2);margin-right:6px}
+.weather .attr{display:flex;gap:10px;flex-wrap:wrap;margin-top:9px;font-size:10.5px;color:#8E7E75}
+.weather .attr a{color:#8E7E75;text-decoration:none;border-bottom:1px dotted #D9CABF}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:0 0 16px}
+.kpi{position:relative;text-align:left;background:#fff;border:1px solid var(--line);border-radius:15px;
+  padding:12px 13px 11px;cursor:pointer;transition:.16s;overflow:hidden;box-shadow:0 3px 10px rgba(140,100,70,.045)}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(140,100,70,.11);border-color:var(--line2)}
+.kpi .k-label{display:block;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.01em}
+.kpi .k-value{display:block;font-size:clamp(20px,5vw,24px);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:3px}
+.kpi .k-value small{font-size:12px;font-weight:600;color:var(--ink2);margin-left:2px;letter-spacing:0}
+.kpi .k-sub{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px}
+.kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--orange)}
+.kpi.t-sky::after{background:#7FB6DA}.kpi.t-mint::after{background:#6FC0A6}
+.kpi.t-lilac::after{background:#B29BDB}.kpi.t-pink::after{background:#E8A0B4}
+.kpi.t-gray::after{background:#C4B9C1}.kpi.t-orange::after{background:var(--orange)}
+
+/* 방 */
+.room-card{background:linear-gradient(180deg,#FFFDF9,#FFF6EB);border:1px solid var(--line);
+  border-radius:24px;padding:12px 12px 14px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.room-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:4px 6px 2px}
+.room-head h2{font-size:15px;letter-spacing:-.02em}
+.room-head p{font-size:12px;color:var(--muted)}
+.room-wrap{position:relative;max-width:700px;margin:0 auto}
+.room-wrap svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
+.prop{cursor:pointer;outline:none}
+.prop:hover,.prop:focus-visible{filter:drop-shadow(0 4px 8px rgba(220,130,50,.35))}
+.prop.is-focus{filter:drop-shadow(0 0 5px rgba(245,130,32,.75))}
+.prop:hover .halo{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px;padding:2px 6px 4px;margin-top:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;
+  cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;transition:.15s;color:var(--ink2)}
+.chip:hover{border-color:var(--orange-2);background:var(--orange-soft);color:#B45A12}
+.chip i{font-style:normal;font-size:12px}
+
+/* 탭 */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:9px 0 10px;
+  background:#FFF8F1;box-shadow:0 10px 16px -14px rgba(140,100,70,.45);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;
+  font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;transition:.16s}
+.tab:hover{border-color:var(--line2)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 6px 14px rgba(59,50,55,.18)}
+
+/* 검색 */
+.toolbar{display:flex;align-items:center;gap:10px;margin:2px 0 4px}
+.search{position:relative;flex:1 1 auto}
+.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:13px;
+  padding:11px 14px 11px 38px;font-size:13.5px;color:var(--ink);outline:none;transition:.16s;
+  font-family:inherit;
+  -webkit-appearance:none;appearance:none}
+.search input:focus{border-color:var(--orange-2);box-shadow:0 0 0 3px rgba(245,130,32,.12)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;opacity:.35}
+.qcount{font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* 섹션 */
+main{padding-top:6px}
+.sec{margin:20px 0 6px;scroll-margin-top:66px}
+.sec[hidden]{display:none!important}
+.sec-h{display:flex;align-items:center;gap:8px;margin:0 0 9px;flex-wrap:wrap}
+.sec-h .ic{width:28px;height:28px;border-radius:9px;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+.sec-h h2{font-size:15.5px;letter-spacing:-.02em}
+.sec-h p{font-size:12px;color:var(--muted)}
+.sec-h .count{margin-left:auto;font-size:11.5px;color:var(--muted);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:3px 9px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:9px}
+@media(max-width:560px){.items{grid-template-columns:1fr}}
+.item{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px 14px 12px;cursor:pointer;transition:.16s;outline:none}
+.item:hover,.item:focus-visible{border-color:#F0CFB0;box-shadow:0 10px 24px rgba(150,110,80,.1);transform:translateY(-1px)}
+.item-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.01em;border-radius:7px;padding:2px 7px;background:var(--orange-soft);color:#B45A12}
+.tag.t-mint{background:var(--mint-soft);color:var(--mint)}
+.tag.t-sky{background:var(--sky-soft);color:var(--sky)}
+.tag.t-lilac{background:var(--lilac-soft);color:var(--lilac)}
+.tag.t-pink{background:var(--pink-soft);color:var(--pink)}
+.tag.t-gray{background:var(--gray-soft);color:var(--gray)}
+.status{font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);
+  border-radius:6px;padding:1px 6px;margin-left:auto;white-space:nowrap}
+.item h3{font-size:14.5px;line-height:1.4;letter-spacing:-.02em;font-weight:700}
+.item .when{font-size:12px;color:var(--muted);margin-top:3px}
+.rows{display:grid;grid-template-columns:auto 1fr;gap:3px 9px;margin-top:8px;font-size:12.5px}
+.rows dt{color:var(--muted);white-space:nowrap}
+.rows dd{color:var(--ink2);overflow-wrap:anywhere}
+.item .note{margin-top:9px;font-size:12.5px;color:var(--ink2);background:#FFFBF5;border-radius:10px;
+  padding:7px 9px;border:1px solid #FBEEDF}
+.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 1px var(--orange),0 0 0 8px rgba(245,130,32,.18)}100%{box-shadow:0 0 0 1px transparent,0 0 0 0 rgba(245,130,32,0)}}
+.empty{display:none;background:#fff;border:1px dashed var(--line2);border-radius:var(--radius);
+  padding:24px 16px;text-align:center;color:var(--muted);font-size:13px}
+
+/* 루틴 */
+.routine{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;
+  display:grid;gap:0;box-shadow:0 3px 10px rgba(140,100,70,.04)}
+.rt{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;padding:7px 0;
+  border-top:1px dashed #F4E7DA;font-size:13px}
+.rt:first-child{border-top:0}
+.rt time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;font-weight:600}
+.rt .rt-label{font-weight:600}
+.rt .rt-note{font-size:11.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.rt .badge{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--mint-soft);color:var(--mint)}
+.rt .badge.next{background:var(--orange-soft);color:#B45A12}
+.rt .badge.wait{background:var(--gray-soft);color:var(--gray)}
+
+/* 체크리스트 */
+.check-wrap{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:700px){.check-wrap{grid-template-columns:1fr}}
+.check-col{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 13px}
+.check-col h3{font-size:13px;display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.check-col h3 span{font-size:11px;color:var(--muted);font-weight:500}
+.check{display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-top:1px dashed #F4E7DA}
+.check:first-of-type{border-top:0}
+.check input{-webkit-appearance:none;appearance:none;width:19px;height:19px;flex:0 0 auto;margin:2px 0 0;
+  border:2px solid #E7D3BF;border-radius:6px;background:#fff;cursor:pointer;position:relative;transition:.15s}
+.check input:checked{background:var(--orange);border-color:var(--orange)}
+.check input:checked::after{content:"";position:absolute;left:4.5px;top:1px;width:6px;height:10px;
+  border:2px solid #fff;border-top:0;border-left:0;transform:rotate(40deg)}
+.check input:focus-visible{outline:2px solid var(--orange-2);outline-offset:2px}
+.check .c-wrap{min-width:0;flex:1}
+.check .c-text{font-size:13px;display:block;transition:.15s}
+.check .c-owner{font-size:10.5px;color:var(--muted)}
+.check.done .c-text{text-decoration:line-through;color:#B4A9AF}
+.check .c-owner.need{color:#C15C77;font-weight:600}
+.check-reset{margin-top:8px;background:none;border:0;padding:0;font-size:11px;color:var(--muted);
+  text-decoration:underline;cursor:pointer}
+
+/* 모달 */
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:680px){.modal{align-items:center;padding:24px}}
+.modal[hidden]{display:none}
+.modal-bg{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(59,50,55,.42);backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px)}
+.modal-panel{position:relative;width:100%;max-width:560px;max-height:86vh;overflow:auto;background:#fff;
+  border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.22)}
+@media(min-width:680px){.modal-panel{border-radius:22px}}
+.modal-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;font-size:18px;line-height:1;cursor:pointer;color:var(--ink2)}
+.modal-panel h3{font-size:17px;letter-spacing:-.02em;margin:8px 0 3px;padding-right:36px}
+.modal-panel .when{font-size:12.5px;color:var(--muted)}
+.modal-panel .rows{margin-top:12px;font-size:13px;gap:6px 12px}
+.modal-panel .note{margin-top:12px;background:#FFFBF5;border:1px solid #FBEEDF;border-radius:12px;padding:10px 12px;
+  font-size:13px;color:var(--ink2)}
+.modal-panel .foot{margin-top:14px;font-size:11.5px;color:var(--muted)}
+
+/* 툴팁 */
+.tip{position:fixed;z-index:90;pointer-events:none;background:#3B3237;color:#fff;border-radius:11px;
+  padding:8px 11px;font-size:12px;line-height:1.4;max-width:230px;box-shadow:0 10px 26px rgba(0,0,0,.24);
+  transform:translate(-50%,-116%);opacity:0;transition:opacity .12s}
+.tip.show{opacity:1}
+.tip b{display:block;font-size:12.5px;margin-bottom:1px}
+.tip span{display:block;color:#E7DAD1;font-size:11.5px}
+.tip em{display:block;margin-top:4px;font-style:normal;font-size:10.5px;color:#FFBE86}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);z-index:95;background:#3B3237;color:#fff;
+  font-size:12.5px;border-radius:999px;padding:9px 16px;opacity:0;transition:.22s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.foot-note{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:#9C8B84;
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* 모바일: 비서실 그림을 먼저 보여주기 */
+@media (max-width:720px){
+  .room-wrap{max-width:none}
+  .page{display:flex;flex-direction:column}
+  .hdr{order:0}
+  .room-card{order:1}
+  .hellowrap{order:2;margin-top:2px}
+  .kpis{order:3}
+  .tabs{order:4}
+  .toolbar{order:5}
+  main{order:6}
+  .foot-note{order:7}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hdr">
+    <div class="hdr-id">
+      <div class="logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><title>나나</title><path d="M7.4 4.2h3.1v11.4c0 1.5 1.2 2.7 2.7 2.7h5.3v2.5h-5.3c-2.9 0-5.3-2.4-5.3-5.3V4.2Z" fill="#fff"/><circle cx="9" cy="9" r="1.5" fill="#F58220"/><circle cx="9" cy="13.6" r="1.5" fill="#F58220"/></svg>
+      </div>
+      <div>
+        <h1>나나 비서실</h1>
+        <p class="sub">아름 님의 하루를 정리하는 방</p>
+      </div>
+    </div>
+    <span class="stamp" id="stamp"></span>
+  </header>
+
+  <div class="hellowrap">
+    <div class="hello" id="hello"></div>
+    <div class="weather" id="weather"></div>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="한눈에 보는 오늘"></section>
+
+  <section class="room-card" aria-label="비서실 그림">
+    <div class="room-head"><h2>🏠 나나 비서실</h2><p>소품을 누르면 그 현황으로 바로 이동해요</p></div>
+    <div class="room-wrap">
+<svg id="roomSvg" viewBox="-452 -348 944 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="나나 비서실 아이소메트릭 일러스트: 책상과 듀얼 모니터, 달력, 체크리스트 보드, 택배 상자, 우체통, 화분, 나나 캐릭터"><g transform="matrix(0.866,0.5,-0.866,0.5,0,0)"><polygon points="-18,-18 538,-18 538,498 -18,498" fill="#E3C9A9" opacity="0.55"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,0)"><polygon points="-34,-34 554,-34 554,514 -34,514" fill="#EDD9C0" opacity="0.4"/></g><g transform="matrix(0.866,0.5,0,-1,0,0)"><rect x="0" y="0" width="520" height="300" fill="#FFF7EC"/></g><g transform="matrix(-0.866,0.5,0,-1,0,0)"><rect x="0" y="0" width="480" height="300" fill="#F9EADB"/></g><g transform="matrix(0.866,0.5,0,-1,0,0)"><rect x="0" y="293" width="520" height="7" fill="#EFD6BC"/></g><g transform="matrix(-0.866,0.5,0,-1,0,0)"><rect x="0" y="293" width="480" height="7" fill="#E9CDB1"/></g><g transform="matrix(0.866,0.5,0,-1,0,0)"><rect x="0" y="0" width="520" height="17" fill="#F2DFC9"/></g><g transform="matrix(-0.866,0.5,0,-1,0,0)"><rect x="0" y="0" width="480" height="17" fill="#EDD5BA"/></g><g transform="matrix(0.866,0.5,0,-1,0,0)"><g opacity="0.42"><circle cx="34" cy="56" r="1.6" fill="#E7C7A7"/><circle cx="34" cy="112" r="1.6" fill="#E7C7A7"/><circle cx="34" cy="168" r="1.6" fill="#E7C7A7"/><circle cx="34" cy="224" r="1.6" fill="#E7C7A7"/><circle cx="88" cy="56" r="1.6" fill="#E7C7A7"/><circle cx="88" cy="112" r="1.6" fill="#E7C7A7"/><circle cx="88" cy="168" r="1.6" fill="#E7C7A7"/><circle cx="88" cy="224" r="1.6" fill="#E7C7A7"/><circle cx="142" cy="56" r="1.6" fill="#E7C7A7"/><circle cx="142" cy="112" r="1.6" fill="#E7C7A7"/><circle cx="142" cy="168" r="1.6" fill="#E7C7A7"/><circle cx="142" cy="224" r="1.6" fill="#E7C7A7"/><circle cx="196" cy="56" r="1.6" fill="#E7C7A7"/><circle cx="196" cy="112" r="1.6" fill="#E7C7A7"/><circle cx="196" cy="168" r="1.6" fill="#E7C7A7"/><circle cx="196" cy="224" r="1.6" fill="#E7C7A7"/><circle cx="250" cy="56" r="1.6" fill="#E7C7A7"/><circle cx="250" cy="112" r="1.6" fill="#E7C7A7"/><circle cx="250" cy="168" r="1.6" fill="#E7C7A7"/><circle cx="250" cy="224" r="1.6" fill="#E7C7A7"/><circle cx="304" cy="56" r="1.6" fill="#E7C7A7"/><circle cx="304" cy="112" r="1.6" fill="#E7C7A7"/><circle cx="304" cy="168" r="1.6" fill="#E7C7A7"/><circle cx="304" cy="224" r="1.6" fill="#E7C7A7"/><circle cx="358" cy="56" r="1.6" fill="#E7C7A7"/><circle cx="358" cy="112" r="1.6" fill="#E7C7A7"/><circle cx="358" cy="168" r="1.6" fill="#E7C7A7"/><circle cx="358" cy="224" r="1.6" fill="#E7C7A7"/><circle cx="412" cy="56" r="1.6" fill="#E7C7A7"/><circle cx="412" cy="112" r="1.6" fill="#E7C7A7"/><circle cx="412" cy="168" r="1.6" fill="#E7C7A7"/><circle cx="412" cy="224" r="1.6" fill="#E7C7A7"/><circle cx="466" cy="56" r="1.6" fill="#E7C7A7"/><circle cx="466" cy="112" r="1.6" fill="#E7C7A7"/><circle cx="466" cy="168" r="1.6" fill="#E7C7A7"/><circle cx="466" cy="224" r="1.6" fill="#E7C7A7"/></g></g><g transform="matrix(-0.866,0.5,0,-1,0,0)"><g opacity="0.36"><circle cx="34" cy="56" r="1.6" fill="#E2C2A1"/><circle cx="34" cy="112" r="1.6" fill="#E2C2A1"/><circle cx="34" cy="168" r="1.6" fill="#E2C2A1"/><circle cx="34" cy="224" r="1.6" fill="#E2C2A1"/><circle cx="88" cy="56" r="1.6" fill="#E2C2A1"/><circle cx="88" cy="112" r="1.6" fill="#E2C2A1"/><circle cx="88" cy="168" r="1.6" fill="#E2C2A1"/><circle cx="88" cy="224" r="1.6" fill="#E2C2A1"/><circle cx="142" cy="56" r="1.6" fill="#E2C2A1"/><circle cx="142" cy="112" r="1.6" fill="#E2C2A1"/><circle cx="142" cy="168" r="1.6" fill="#E2C2A1"/><circle cx="142" cy="224" r="1.6" fill="#E2C2A1"/><circle cx="196" cy="56" r="1.6" fill="#E2C2A1"/><circle cx="196" cy="112" r="1.6" fill="#E2C2A1"/><circle cx="196" cy="168" r="1.6" fill="#E2C2A1"/><circle cx="196" cy="224" r="1.6" fill="#E2C2A1"/><circle cx="250" cy="56" r="1.6" fill="#E2C2A1"/><circle cx="250" cy="112" r="1.6" fill="#E2C2A1"/><circle cx="250" cy="168" r="1.6" fill="#E2C2A1"/><circle cx="250" cy="224" r="1.6" fill="#E2C2A1"/><circle cx="304" cy="56" r="1.6" fill="#E2C2A1"/><circle cx="304" cy="112" r="1.6" fill="#E2C2A1"/><circle cx="304" cy="168" r="1.6" fill="#E2C2A1"/><circle cx="304" cy="224" r="1.6" fill="#E2C2A1"/><circle cx="358" cy="56" r="1.6" fill="#E2C2A1"/><circle cx="358" cy="112" r="1.6" fill="#E2C2A1"/><circle cx="358" cy="168" r="1.6" fill="#E2C2A1"/><circle cx="358" cy="224" r="1.6" fill="#E2C2A1"/><circle cx="412" cy="56" r="1.6" fill="#E2C2A1"/><circle cx="412" cy="112" r="1.6" fill="#E2C2A1"/><circle cx="412" cy="168" r="1.6" fill="#E2C2A1"/><circle cx="412" cy="224" r="1.6" fill="#E2C2A1"/><circle cx="466" cy="56" r="1.6" fill="#E2C2A1"/><circle cx="466" cy="112" r="1.6" fill="#E2C2A1"/><circle cx="466" cy="168" r="1.6" fill="#E2C2A1"/><circle cx="466" cy="224" r="1.6" fill="#E2C2A1"/></g></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,0)"><rect x="0" y="0" width="520" height="480" fill="#F3E2C8"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,0)"><path d="M0,48 L520,48" stroke="#E1C7A3" stroke-width="1.6" opacity="0.55"/><path d="M0,96 L520,96" stroke="#E1C7A3" stroke-width="1.6" opacity="0.55"/><path d="M0,144 L520,144" stroke="#E1C7A3" stroke-width="1.6" opacity="0.55"/><path d="M0,192 L520,192" stroke="#E1C7A3" stroke-width="1.6" opacity="0.55"/><path d="M0,240 L520,240" stroke="#E1C7A3" stroke-width="1.6" opacity="0.55"/><path d="M0,288 L520,288" stroke="#E1C7A3" stroke-width="1.6" opacity="0.55"/><path d="M0,336 L520,336" stroke="#E1C7A3" stroke-width="1.6" opacity="0.55"/><path d="M0,384 L520,384" stroke="#E1C7A3" stroke-width="1.6" opacity="0.55"/><path d="M0,432 L520,432" stroke="#E1C7A3" stroke-width="1.6" opacity="0.55"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,0)"><path d="M0,0 L0,48" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M0,48 L0,96" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M0,96 L0,144" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M0,144 L0,192" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M0,192 L0,240" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M0,240 L0,288" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M0,288 L0,336" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M0,336 L0,384" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M0,384 L0,432" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M0,432 L0,480" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M104,0 L104,48" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M104,48 L104,96" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M104,96 L104,144" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M104,144 L104,192" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M104,192 L104,240" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M104,240 L104,288" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M104,288 L104,336" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M104,336 L104,384" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M104,384 L104,432" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M104,432 L104,480" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M208,0 L208,48" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M208,48 L208,96" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M208,96 L208,144" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M208,144 L208,192" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M208,192 L208,240" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M208,240 L208,288" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M208,288 L208,336" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M208,336 L208,384" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M208,384 L208,432" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M208,432 L208,480" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M312,0 L312,48" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M312,48 L312,96" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M312,96 L312,144" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M312,144 L312,192" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M312,192 L312,240" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M312,240 L312,288" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M312,288 L312,336" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M312,336 L312,384" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M312,384 L312,432" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M312,432 L312,480" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M416,0 L416,48" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M416,48 L416,96" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M416,96 L416,144" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M416,144 L416,192" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M416,192 L416,240" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M416,240 L416,288" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M416,288 L416,336" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M416,336 L416,384" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M416,384 L416,432" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/><path d="M416,432 L416,480" stroke="#E1C7A3" stroke-width="1.6" opacity="0.42"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,0)"><rect x="0" y="0" width="520" height="18" fill="#C9A17B" opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,0)"><rect x="0" y="0" width="18" height="480" fill="#C9A17B" opacity="0.11"/></g><g transform="matrix(-0.866,0.5,0,-1,0,0)"><rect x="24" y="148" width="190" height="9" rx="3" fill="#E7C9A8"/><rect x="34" y="160" width="170" height="130" rx="6" fill="#F6E3CC"/><rect x="44" y="170" width="150" height="110" rx="3" fill="#D6EEFB"/><rect x="44" y="170" width="150" height="36" rx="3" fill="#E7F6FE" opacity="0.9"/><rect x="115" y="170" width="7" height="110" fill="#F6E3CC"/><rect x="44" y="213" width="150" height="6" fill="#F6E3CC"/><rect x="34" y="288" width="170" height="9" rx="3" fill="#EFD5B8"/><rect x="16" y="158" width="15" height="134" rx="7" fill="#F8C9CE"/><rect x="207" y="158" width="15" height="134" rx="7" fill="#F8C9CE"/><rect x="16" y="286" width="206" height="10" rx="5" fill="#F3B9C1"/><rect x="16" y="158" width="206" height="7" rx="4" fill="#F3B9C1" opacity="0.9"/></g><g transform="matrix(-0.866,0.5,0,-1,0,0)"><ellipse cx="72" cy="252" rx="16" ry="8" fill="#FFFFFF" opacity="0.9"/><ellipse cx="86" cy="257" rx="12" ry="7" fill="#FFFFFF" opacity="0.9"/><ellipse cx="162" cy="240" rx="13" ry="6" fill="#FFFFFF" opacity="0.72"/><path d="M60,190 l26,-6" stroke="#A9D8F0" stroke-width="4" opacity="0.6"/><path d="M96,186 l18,-4" stroke="#A9D8F0" stroke-width="4" opacity="0.5"/></g><g class="prop" data-target="checklist" data-tip="오늘의 체크리스트" data-sub="할 일 보드 · 눌러서 확인" tabindex="0" role="button" aria-label="오늘의 체크리스트로 이동"><g transform="matrix(-0.866,0.5,0,-1,0,0)"><rect x="298" y="152" width="150" height="134" rx="8" fill="#C99A6B"/><rect x="304" y="158" width="138" height="122" rx="5" fill="#FFFDF7"/><rect x="304" y="262" width="138" height="18" rx="5" fill="#FFE2C6"/><rect x="314" y="267" width="52" height="6" rx="3" fill="#F07C1B" opacity="0.75"/><rect x="312" y="200" width="38" height="46" rx="4" fill="#FFF2A8"/><rect x="357" y="206" width="36" height="40" rx="4" fill="#FBD7DE"/><rect x="400" y="198" width="34" height="48" rx="4" fill="#D8F0E6"/><path d="M318,224 l5,6 l10,-12" fill="none" stroke="#8A6A3A" stroke-width="3" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M322,236 l14,0" fill="none" stroke="#B79A5E" stroke-width="2.4" stroke-opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M362,222 l5,6 l10,-12" fill="none" stroke="#9C5B68" stroke-width="3" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M364,234 l12,0" fill="none" stroke="#C98A97" stroke-width="2.4" stroke-opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M406,220 l5,6 l10,-12" fill="none" stroke="#3F7F6C" stroke-width="3" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M408,232 l12,0" fill="none" stroke="#78AEA0" stroke-width="2.4" stroke-opacity="0.85" stroke-linecap="round" stroke-linejoin="round"/><circle cx="454" cy="224" r="4" fill="#F07C1B" opacity="0.65"/><circle cx="462" cy="224" r="4" fill="#F0A878" opacity="0.5"/></g></g><g class="prop" data-target="schedule" data-tip="달력 · 일정" data-sub="12-01 애드포스트 · 12-13 리뷰 마감" tabindex="0" role="button" aria-label="일정으로 이동"><g transform="matrix(0.866,0.5,0,-1,0,0)"><rect x="246" y="138" width="224" height="152" rx="9" fill="#E9C9A4"/><rect x="252" y="144" width="212" height="140" rx="6" fill="#FFFFFF"/><rect x="252" y="262" width="212" height="22" rx="6" fill="#F07C1B"/><rect x="252" y="276" width="212" height="8" fill="#F07C1B"/><rect x="266" y="268" width="54" height="8" rx="4" fill="#FFFFFF" opacity="0.85"/></g><g transform="matrix(0.866,0.5,0,-1,0,0)"><rect x="258" y="228" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="287.4" y="228" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="316.8" y="228" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="346.2" y="228" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="375.6" y="228" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="405" y="228" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="434.4" y="228" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="258" y="202" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="287.4" y="202" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="316.8" y="202" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="346.2" y="202" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="375.6" y="202" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="405" y="202" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="434.4" y="202" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="258" y="176" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="287.4" y="176" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="316.8" y="176" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="346.2" y="176" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="375.6" y="176" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="405" y="176" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="434.4" y="176" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="258" y="150" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="287.4" y="150" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="316.8" y="150" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="346.2" y="150" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="375.6" y="150" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="405" y="150" width="24" height="20" rx="3" fill="#F3EAE1"/><rect x="434.4" y="150" width="24" height="20" rx="3" fill="#F3EAE1"/></g><g transform="matrix(0.866,0.5,0,-1,0,0)"><rect x="316.8" y="202" width="24" height="20" rx="3" fill="#FFE0C4"/><circle cx="328.8" cy="212" r="4.5" fill="#F07C1B"/><rect x="375.6" y="176" width="24" height="20" rx="3" fill="#FFE0C4"/><circle cx="387.6" cy="186" r="4.5" fill="#F07C1B"/><circle cx="446.4" cy="160" r="4" fill="#7FBFAC"/></g></g><g transform="matrix(0.866,0.5,0,-1,0,0)"><circle cx="80" cy="236" r="33" fill="#E4C6A5"/><circle cx="80" cy="236" r="26" fill="#FFFDF7"/><path d="M80,236 L80,218" fill="none" stroke="#8A7263" stroke-width="3" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M80,236 L93,243" fill="none" stroke="#8A7263" stroke-width="3" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="236" r="3" fill="#F07C1B"/><circle cx="99.00" cy="236.00" r="1.9" fill="#D6B895"/><circle cx="80.00" cy="255.00" r="1.9" fill="#D6B895"/><circle cx="61.00" cy="236.00" r="1.9" fill="#D6B895"/><circle cx="80.00" cy="217.00" r="1.9" fill="#D6B895"/></g><g class="prop" data-target="family" data-tip="가족 사진" data-sub="시은 초4 · 가윤 초2" tabindex="0" role="button" aria-label="가족으로 이동"><g transform="matrix(0.866,0.5,0,-1,0,0)"><rect x="152" y="186" width="88" height="78" rx="7" fill="#D9AE84"/><rect x="158" y="192" width="76" height="66" rx="4" fill="#FFF7EC"/><rect x="162" y="196" width="68" height="58" rx="3" fill="#DCEFF8"/><circle cx="180" cy="230" r="8.5" fill="#F6C9A0"/><path d="M171,250 q9,-15 18,0 z" fill="#7FA9C9"/><circle cx="200" cy="228" r="9.5" fill="#F6C9A0"/><path d="M189,250 q11,-17 22,0 z" fill="#E79AA6"/><circle cx="172" cy="244" r="5.5" fill="#F8D5B2"/><path d="M165,253 q7,-9 14,0 z" fill="#F2B6C0"/><circle cx="212" cy="244" r="5.5" fill="#F8D5B2"/><path d="M205,253 q7,-9 14,0 z" fill="#A9D6C7"/><path d="M162,254 L230,254" stroke="#C9E2EE" stroke-width="2"/></g></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-1)"><polygon points="158,198 394,198 394,374 158,374" fill="#F8DED6" opacity="0.95" stroke="#EFC9BE" stroke-width="3" stroke-opacity="1" stroke-linejoin="round"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-2)"><polygon points="176,216 376,216 376,356 176,356" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.7" stroke-linejoin="round"/></g><g transform="matrix(0.866,0.5,0,-1,-117.78,68)"><rect x="10" y="0" width="86" height="152" fill="#DCB68C" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.16"/></g><g transform="matrix(-0.866,0.5,0,-1,83.14,48)"><rect x="24" y="0" width="112" height="152" fill="#CEA57A" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.16"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-152)"><rect x="10" y="24" width="86" height="112" fill="#E8C9A4" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.16"/></g><g transform="matrix(-0.866,0.5,0,-1,83.14,48)"><rect x="30" y="12" width="106" height="134" rx="2" fill="#B98C61"/></g><g transform="matrix(-0.866,0.5,0,-1,83.14,48)"><rect x="36" y="18" width="94" height="122" rx="2" fill="#F6E3C9"/></g><g transform="matrix(-0.866,0.5,0,-1,83.14,48)"><rect x="36" y="18" width="94" height="5" rx="2" fill="#D9AE84"/><rect x="40" y="23" width="8" height="31" rx="1.2" fill="#9BC1E0" opacity="0.95"/><rect x="49.3" y="23" width="8" height="25" rx="1.2" fill="#9BC1E0" opacity="0.95"/><rect x="58.6" y="23" width="9" height="21" rx="1.2" fill="#F2C14E" opacity="0.95"/><rect x="68.9" y="23" width="9" height="25" rx="1.2" fill="#F2C14E" opacity="0.95"/><rect x="79.2" y="23" width="5.5" height="25" rx="1.2" fill="#C9A0DC" opacity="0.95"/><rect x="86" y="23" width="6.5" height="19" rx="1.2" fill="#9BC1E0" opacity="0.95"/><rect x="93.8" y="23" width="5.5" height="27" rx="1.2" fill="#6FA8A0" opacity="0.95"/><rect x="100.6" y="23" width="8" height="28" rx="1.2" fill="#F2C14E" opacity="0.95"/><rect x="109.9" y="23" width="9" height="18" rx="1.2" fill="#9BC1E0" opacity="0.95"/><rect x="120.2" y="23" width="5.5" height="18" rx="1.2" fill="#E98A7B" opacity="0.95"/><rect x="36" y="58" width="94" height="5" rx="2" fill="#D9AE84"/><rect x="40" y="63" width="6.5" height="21" rx="1.2" fill="#E98A7B" opacity="0.95"/><rect x="47.8" y="63" width="8" height="23" rx="1.2" fill="#E8B4B8" opacity="0.95"/><rect x="57.1" y="63" width="9" height="31" rx="1.2" fill="#8FBF9F" opacity="0.95"/><rect x="67.4" y="63" width="9" height="21" rx="1.2" fill="#C9A0DC" opacity="0.95"/><rect x="77.7" y="63" width="8" height="18" rx="1.2" fill="#7FB3D5" opacity="0.95"/><rect x="87" y="63" width="8" height="28" rx="1.2" fill="#C9A0DC" opacity="0.95"/><rect x="96.3" y="63" width="8" height="26" rx="1.2" fill="#7FB3D5" opacity="0.95"/><rect x="105.6" y="63" width="7" height="23" rx="1.2" fill="#8FBF9F" opacity="0.95"/><rect x="113.9" y="63" width="9" height="22" rx="1.2" fill="#E98A7B" opacity="0.95"/><rect x="36" y="96" width="94" height="5" rx="2" fill="#D9AE84"/><rect x="40" y="101" width="5.5" height="26" rx="1.2" fill="#7FB3D5" opacity="0.95"/><rect x="46.8" y="101" width="8" height="19" rx="1.2" fill="#C9A0DC" opacity="0.95"/><rect x="56.1" y="101" width="8" height="19" rx="1.2" fill="#E98A7B" opacity="0.95"/><rect x="65.4" y="101" width="5.5" height="21" rx="1.2" fill="#8FBF9F" opacity="0.95"/><rect x="72.2" y="101" width="5.5" height="25" rx="1.2" fill="#6FA8A0" opacity="0.95"/><rect x="79" y="101" width="8" height="24" rx="1.2" fill="#7FB3D5" opacity="0.95"/><rect x="88.3" y="101" width="9" height="26" rx="1.2" fill="#8FBF9F" opacity="0.95"/><rect x="98.6" y="101" width="7" height="23" rx="1.2" fill="#7FB3D5" opacity="0.95"/><rect x="106.9" y="101" width="7" height="23" rx="1.2" fill="#E98A7B" opacity="0.95"/><rect x="115.2" y="101" width="8" height="26" rx="1.2" fill="#7FB3D5" opacity="0.95"/></g><g transform="matrix(-0.866,0.5,0,-1,83.14,48)"><rect x="32" y="14" width="102" height="5" fill="#000000" opacity="0.05"/></g><g class="prop" data-target="popomon" data-tip="트로피 · 포포몬" data-sub="제출 2 · 지원 17건" tabindex="0" role="button" aria-label="포포몬으로 이동"><g transform="translate(-19.05,-97)"><ellipse cx="0" cy="1" rx="21" ry="6" fill="#B98C61" opacity="0.22"/><rect x="-13" y="-6" width="26" height="6" rx="2" fill="#D9A22E"/><path d="M-5,-6 L5,-6 L4,-12 L-4,-12 Z" fill="#E8B44A"/><path d="M-11,-12 L11,-12 L8,-31 Q0,-34 -8,-31 Z" fill="#F7C95C"/><path d="M-11,-12 L-2,-12 L-3,-31 Q-7,-33 -8,-31 Z" fill="#FFDA80" opacity="0.85"/><path d="M-11,-29 q-11,0 -11,-8" stroke="#E8B44A" stroke-width="3" fill="none"/><path d="M11,-29 q11,0 11,-8" stroke="#E8B44A" stroke-width="3" fill="none"/><path d="M0,-27 l1.8,4 l4.4,0.6 l-3.2,3 l0.8,4.4 l-3.8,-2.2 l-3.8,2.2 l0.8,-4.4 l-3.2,-3 l4.4,-0.6 z" fill="#FFF3C9" opacity="0.9"/></g></g><g class="prop" data-target="survey" data-tip="선물상자 · 경품 설문" data-sub="누적 50건 · 11:30 루틴" tabindex="0" role="button" aria-label="경품 설문으로 이동"><g transform="translate(27.71,-92)"><ellipse cx="0" cy="1" rx="21" ry="7" fill="#B98C61" opacity="0.22"/><rect x="-17" y="-22" width="34" height="22" rx="3" fill="#A9D6C7"/><rect x="-17" y="-22" width="12" height="22" rx="3" fill="#B9E0D3"/><rect x="-17" y="-22" width="34" height="7" rx="3" fill="#8FC7B5"/><rect x="-4" y="-22" width="8" height="22" fill="#FBF4E8"/><rect x="-17" y="-15" width="34" height="5.5" fill="#FBF4E8"/><path d="M0,-22 q-11,-10 -15,-2 q4,7 15,2 z" fill="#FBF4E8"/><path d="M0,-22 q11,-10 15,-2 q-4,7 -15,2 z" fill="#FBF4E8"/></g></g><g transform="matrix(0.866,0.5,0,-1,-26.85,15.5)"><rect x="198" y="0" width="9" height="92" fill="#D5AE82" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(-0.866,0.5,0,-1,179.26,103.5)"><rect x="22" y="0" width="9" height="92" fill="#C79E70" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-92)"><rect x="198" y="22" width="9" height="9" fill="#E2BF97" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,0,-1,-26.85,15.5)"><rect x="476" y="0" width="9" height="92" fill="#D5AE82" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(-0.866,0.5,0,-1,420.01,242.5)"><rect x="22" y="0" width="9" height="92" fill="#C79E70" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-92)"><rect x="476" y="22" width="9" height="9" fill="#E2BF97" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,0,-1,-85.73,49.5)"><rect x="198" y="0" width="9" height="92" fill="#D5AE82" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(-0.866,0.5,0,-1,179.26,103.5)"><rect x="90" y="0" width="9" height="92" fill="#C79E70" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-92)"><rect x="198" y="90" width="9" height="9" fill="#E2BF97" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,0,-1,-85.73,49.5)"><rect x="476" y="0" width="9" height="92" fill="#D5AE82" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(-0.866,0.5,0,-1,420.01,242.5)"><rect x="90" y="0" width="9" height="92" fill="#C79E70" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-92)"><rect x="476" y="90" width="9" height="9" fill="#E2BF97" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,0,-1,-90.06,52)"><rect x="424" y="0" width="66" height="92" fill="#E8CDAC" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(-0.866,0.5,0,-1,424.34,245)"><rect x="18" y="0" width="86" height="92" fill="#DDBF9B" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-92)"><rect x="424" y="18" width="66" height="86" fill="#F2DBBE" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,0,-1,-90.06,52)"><rect x="432" y="44" width="50" height="30" rx="4" fill="#F9EAD6"/><rect x="432" y="10" width="50" height="28" rx="4" fill="#F9EAD6"/><rect x="450" y="58" width="14" height="4" rx="2" fill="#B98C61"/><rect x="450" y="22" width="14" height="4" rx="2" fill="#B98C61"/></g><g transform="matrix(0.866,0.5,0,-1,-91.8,53)"><rect x="190" y="92" width="312" height="9" fill="#F0D7B7" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(-0.866,0.5,0,-1,434.73,251)"><rect x="10" y="92" width="96" height="9" fill="#E6C9A5" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-101)"><rect x="190" y="10" width="312" height="96" fill="#FAECD8" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-101)"><rect x="190" y="10" width="312" height="96" fill="#FFFCF3" opacity="0.42"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-101)"><rect x="190" y="10" width="312" height="96" fill="none" stroke="#D9BB95" stroke-width="1.6" stroke-opacity="0.55" rx="2"/></g><g class="prop" data-target="blog" data-tip="듀얼 모니터 · 블로그" data-sub="이웃 1,699명 · 한도 리셋 대기" tabindex="0" role="button" aria-label="블로그로 이동"><g transform="matrix(0.866,0.5,0,-1,-76.21,44)"><rect x="294" y="101" width="34" height="4" fill="#C3B9C4" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(-0.866,0.5,0,-1,284.05,164)"><rect x="62" y="101" width="26" height="4" fill="#B1A7B3" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-105)"><rect x="294" y="62" width="34" height="26" fill="#D5CCD5" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,0,-1,-67.55,39)"><rect x="307" y="104" width="8" height="17" fill="#C3B9C4" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(-0.866,0.5,0,-1,272.79,157.5)"><rect x="70" y="104" width="8" height="17" fill="#B1A7B3" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-121)"><rect x="307" y="70" width="8" height="8" fill="#D5CCD5" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,0,-1,-50.23,29)"><rect x="252" y="118" width="118" height="76" fill="#4A4351" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(-0.866,0.5,0,-1,320.42,185)"><rect x="46" y="118" width="12" height="76" fill="#3E3846" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-194)"><rect x="252" y="46" width="118" height="12" fill="#57505D" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,0,-1,-76.21,44)"><rect x="421" y="101" width="34" height="4" fill="#C3B9C4" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(-0.866,0.5,0,-1,394.03,227.5)"><rect x="62" y="101" width="26" height="4" fill="#B1A7B3" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-105)"><rect x="421" y="62" width="34" height="26" fill="#D5CCD5" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,0,-1,-67.55,39)"><rect x="434" y="104" width="8" height="17" fill="#C3B9C4" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(-0.866,0.5,0,-1,382.77,221)"><rect x="70" y="104" width="8" height="17" fill="#B1A7B3" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-121)"><rect x="434" y="70" width="8" height="8" fill="#D5CCD5" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,0,-1,-50.23,29)"><rect x="382" y="118" width="112" height="76" fill="#4A4351" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(-0.866,0.5,0,-1,427.8,247)"><rect x="46" y="118" width="12" height="76" fill="#3E3846" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-194)"><rect x="382" y="46" width="112" height="12" fill="#57505D" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,0,-1,-50.23,29)"><rect x="258" y="124" width="106" height="64" rx="2" fill="#3A3644"/><rect x="262" y="128" width="98" height="56" rx="2" fill="#E2F2FD"/><rect x="268" y="174" width="34" height="6" rx="2" fill="#F0B26B"/><rect x="268" y="166" width="62" height="4" rx="2" fill="#BCD9EC"/><rect x="268" y="158" width="52" height="4" rx="2" fill="#BCD9EC"/><rect x="268" y="150" width="76" height="4" rx="2" fill="#D3E7F3"/><rect x="268" y="140" width="28" height="5" rx="2" fill="#8FC3DF"/><rect x="334" y="165" width="8" height="13" rx="1" fill="#8ED0B6"/><rect x="346" y="157" width="8" height="21" rx="1" fill="#F0A8A0"/><rect x="358" y="161" width="8" height="17" rx="1" fill="#F5CF7A"/></g><g transform="matrix(0.866,0.5,0,-1,-50.23,29)"><rect x="388" y="124" width="100" height="64" rx="2" fill="#3A3644"/><rect x="392" y="128" width="92" height="56" rx="2" fill="#E7F7EF"/><rect x="398" y="172" width="30" height="6" rx="2" fill="#7FC9AE"/><rect x="398" y="164" width="56" height="4" rx="2" fill="#B6E0CE"/><rect x="398" y="156" width="46" height="4" rx="2" fill="#B6E0CE"/><rect x="398" y="148" width="68" height="4" rx="2" fill="#CDEBDD"/><rect x="440" y="145" width="34" height="25" rx="3" fill="#FFFFFF" stroke="#7FC9AE" stroke-width="2"/><path d="M440,147 L457,161 L474,147" stroke="#7FC9AE" stroke-width="2" fill="none"/><rect x="398" y="138" width="22" height="5" rx="2" fill="#F0A8A0"/></g></g><g transform="matrix(0.866,0.5,0,-1,-74.48,43)"><rect x="292" y="101" width="88" height="3" fill="#DCD2D9" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.12"/></g><g transform="matrix(-0.866,0.5,0,-1,329.08,190)"><rect x="64" y="101" width="22" height="3" fill="#C9BEC6" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.12"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-104)"><rect x="292" y="64" width="88" height="22" fill="#EFE7EC" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.12"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-104)"><rect x="296" y="67" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="296" y="71.4" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="296" y="75.8" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="296" y="80.2" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="303.4" y="67" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="303.4" y="71.4" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="303.4" y="75.8" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="303.4" y="80.2" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="310.8" y="67" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="310.8" y="71.4" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="310.8" y="75.8" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="310.8" y="80.2" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="318.2" y="67" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="318.2" y="71.4" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="318.2" y="75.8" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="318.2" y="80.2" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="325.6" y="67" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="325.6" y="71.4" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="325.6" y="75.8" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="325.6" y="80.2" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="333" y="67" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="333" y="71.4" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="333" y="75.8" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="333" y="80.2" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="340.4" y="67" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="340.4" y="71.4" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="340.4" y="75.8" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="340.4" y="80.2" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="347.8" y="67" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="347.8" y="71.4" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="347.8" y="75.8" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="347.8" y="80.2" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="355.2" y="67" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="355.2" y="71.4" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="355.2" y="75.8" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="355.2" y="80.2" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="362.6" y="67" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="362.6" y="71.4" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="362.6" y="75.8" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="362.6" y="80.2" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="370" y="67" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="370" y="71.4" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="370" y="75.8" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/><rect x="370" y="80.2" width="5.6" height="3.2" rx="1" fill="#D3C7CF"/></g><g class="prop" data-target="blog" data-tip="블로그 노트북" data-sub="11-30 새 글 4건 · 대댓글 50건" tabindex="0" role="button" aria-label="블로그로 이동"><g transform="matrix(0.866,0.5,0,-1,-74.48,43)"><rect x="206" y="101" width="84" height="4" fill="#D9D2DD" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(-0.866,0.5,0,-1,251.14,145)"><rect x="32" y="101" width="54" height="4" fill="#C8C0CB" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-105)"><rect x="206" y="32" width="84" height="54" fill="#E9E4EC" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-105)"><rect x="211" y="38" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="211" y="44.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="211" y="51" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="211" y="57.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="211" y="64" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="211" y="70.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="211" y="77" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="218" y="38" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="218" y="44.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="218" y="51" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="218" y="57.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="218" y="64" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="218" y="70.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="218" y="77" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="225" y="38" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="225" y="44.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="225" y="51" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="225" y="57.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="225" y="64" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="225" y="70.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="225" y="77" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="232" y="38" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="232" y="44.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="232" y="51" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="232" y="57.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="232" y="64" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="232" y="70.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="232" y="77" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="239" y="38" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="239" y="44.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="239" y="51" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="239" y="57.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="239" y="64" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="239" y="70.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="239" y="77" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="246" y="38" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="246" y="44.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="246" y="51" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="246" y="57.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="246" y="64" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="246" y="70.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="246" y="77" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="253" y="38" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="253" y="44.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="253" y="51" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="253" y="57.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="253" y="64" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="253" y="70.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="253" y="77" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="260" y="38" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="260" y="44.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="260" y="51" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="260" y="57.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="260" y="64" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="260" y="70.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="260" y="77" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="267" y="38" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="267" y="44.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="267" y="51" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="267" y="57.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="267" y="64" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="267" y="70.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="267" y="77" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="274" y="38" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="274" y="44.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="274" y="51" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="274" y="57.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="274" y="64" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="274" y="70.5" width="5.2" height="4" rx="1" fill="#D5CCD6"/><rect x="274" y="77" width="5.2" height="4" rx="1" fill="#D5CCD6"/></g><g transform="matrix(0.866,0.5,0,-1,-27.71,16)"><rect x="206" y="105" width="84" height="50" fill="#6A6373" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(-0.866,0.5,0,-1,251.14,145)"><rect x="26" y="105" width="6" height="50" fill="#4A4453" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-155)"><rect x="206" y="26" width="84" height="6" fill="#5A5361" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,0,-1,-27.71,16)"><rect x="209" y="108" width="78" height="44" rx="2" fill="#3A3644"/><rect x="212" y="111" width="72" height="38" rx="2" fill="#F7F1FA"/><rect x="217" y="139" width="34" height="5" rx="2" fill="#C9A0DC"/><rect x="217" y="132" width="52" height="4" rx="2" fill="#DFD0EA"/><rect x="217" y="126" width="44" height="4" rx="2" fill="#DFD0EA"/><rect x="217" y="117" width="22" height="4" rx="2" fill="#F0A8A0"/></g></g><g class="prop" data-target="survey" data-tip="커피잔 · 오늘의 경품" data-sub="11-30 설문 5건 응모" tabindex="0" role="button" aria-label="경품 설문으로 이동"><g transform="translate(341.2,172)"><ellipse cx="0" cy="1" rx="15" ry="5" fill="#B98C61" opacity="0.26"/><path d="M-11,-22 L-9,-2 q9,4 18,0 L11,-22 Z" fill="#FFFFFF"/><path d="M-11,-22 L-9,-2 q4,2 7,2 L-2,-22 Z" fill="#F1E3D7" opacity="0.6"/><ellipse cx="0" cy="-22" rx="11" ry="4" fill="#F9F1E7"/><ellipse cx="0" cy="-22" rx="8.4" ry="3" fill="#8B5A3C"/><path d="M11,-18 q9,1 9,7 q0,6 -9,7" stroke="#FFFFFF" stroke-width="3.2" fill="none"/><path d="M-3,-30 q3,-6 0,-11" stroke="#FFFFFF" stroke-width="2.4" fill="none" opacity="0.7"/></g></g><g class="prop" data-target="family" data-tip="화분 · 가족" data-sub="시은 초4 · 가윤 초2" tabindex="0" role="button" aria-label="가족으로 이동"><g transform="matrix(0.866,0.5,0,-1,-263.26,152)"><rect x="30" y="0" width="54" height="46" fill="#C97E5A" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.12"/></g><g transform="matrix(-0.866,0.5,0,-1,72.74,42)"><rect x="250" y="0" width="54" height="46" fill="#B96F4E" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.12"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-46)"><rect x="30" y="250" width="54" height="54" fill="#D98F6A" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.12"/></g><g transform="matrix(0.866,0.5,0,-1,-263.26,152)"><rect x="34" y="42" width="46" height="8" rx="3" fill="#E8A07A"/></g><g transform="translate(-190.52,121)"><ellipse cx="0" cy="0" rx="26" ry="8" fill="#B96F4E" opacity="0.3"/><ellipse cx="-2" cy="-26" rx="12" ry="26" fill="#7FB98A" opacity="1.0" transform="rotate(-18 -2 -26)"/><ellipse cx="14" cy="-22" rx="10" ry="22" fill="#8CC596" opacity="1.0" transform="rotate(26 14 -22)"/><ellipse cx="-16" cy="-18" rx="9" ry="20" fill="#6FA97B" opacity="1.0" transform="rotate(-46 -16 -18)"/><ellipse cx="4" cy="-34" rx="11" ry="24" fill="#95CF9F" opacity="1.0" transform="rotate(6 4 -34)"/><ellipse cx="20" cy="-8" rx="8" ry="16" fill="#7FB98A" opacity="1.0" transform="rotate(62 20 -8)"/><ellipse cx="-20" cy="-4" rx="7" ry="15" fill="#6FA97B" opacity="1.0" transform="rotate(-64 -20 -4)"/><circle cx="10" cy="-30" r="4" fill="#A9D6B0" opacity="0.8"/></g></g><g class="prop" data-target="delivery" data-tip="택배 상자 · 배송" data-sub="테무 1건 이동 중 · 12-01~04" tabindex="0" role="button" aria-label="택배·배송으로 이동"><g transform="matrix(0.866,0.5,0,-1,-351.6,203)"><rect x="92" y="0" width="88" height="60" fill="#DDB185" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(-0.866,0.5,0,-1,155.88,90)"><rect x="330" y="0" width="76" height="60" fill="#CFA173" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-60)"><rect x="92" y="330" width="88" height="76" fill="#E8C39A" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-60)"><rect x="126" y="330" width="18" height="76" fill="#F8E9D0" opacity="0.75"/></g><g transform="matrix(0.866,0.5,0,-1,-351.6,203)"><rect x="92" y="6" width="88" height="10" fill="#F8E9D0" opacity="0.5"/><rect x="100" y="26" width="42" height="24" rx="2" fill="#FFFDF5" opacity="0.92"/><rect x="106" y="42" width="30" height="3" fill="#C9A98B" opacity="0.8"/><rect x="106" y="36" width="20" height="3" fill="#C9A98B" opacity="0.8"/></g><g transform="matrix(0.866,0.5,0,-1,-339.47,196)"><rect x="112" y="60" width="54" height="40" fill="#E3C096" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(-0.866,0.5,0,-1,143.76,83)"><rect x="344" y="60" width="48" height="40" fill="#D4AE81" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-100)"><rect x="112" y="344" width="54" height="48" fill="#EFCFA8" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-100)"><rect x="132" y="344" width="14" height="48" fill="#FAEFD9" opacity="0.7"/></g><g transform="matrix(0.866,0.5,0,-1,-339.47,196)"><rect x="118" y="74" width="18" height="10" rx="1" fill="#F07C1B" opacity="0.85"/><path d="M121,80 l8,0" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/><rect x="124" y="88" width="30" height="3" fill="#B98C61" opacity="0.45"/></g></g><g class="prop" data-target="mail" data-tip="우체통 · 지메일" data-sub="새 메일 15건 · 회신 대기 1건" tabindex="0" role="button" aria-label="메일로 이동"><g transform="matrix(0.866,0.5,0,-1,-306.56,177)"><rect x="452" y="0" width="10" height="20" fill="#B94C43" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(-0.866,0.5,0,-1,400.09,231)"><rect x="344" y="0" width="10" height="20" fill="#A63F37" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-20)"><rect x="452" y="344" width="10" height="10" fill="#C4574D" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,0,-1,-344.67,199)"><rect x="470" y="0" width="10" height="20" fill="#B94C43" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(-0.866,0.5,0,-1,415.68,240)"><rect x="388" y="0" width="10" height="20" fill="#A63F37" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-20)"><rect x="470" y="388" width="10" height="10" fill="#C4574D" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,0,-1,-355.06,205)"><rect x="428" y="20" width="76" height="84" fill="#D44C42" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(-0.866,0.5,0,-1,436.46,252)"><rect x="326" y="20" width="84" height="84" fill="#BE3E36" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-104)"><rect x="428" y="326" width="76" height="84" fill="#E45C50" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.13"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-104)"><ellipse cx="466" cy="368" rx="38" ry="42" fill="#EE6A5C"/></g><g transform="matrix(0.866,0.5,0,-1,-355.06,205)"><rect x="442" y="70" width="48" height="9" rx="4" fill="#5B2C28"/><rect x="446" y="58" width="40" height="12" rx="3" fill="#7A3A34" opacity="0.55"/><rect x="450" y="76" width="30" height="14" rx="1.5" fill="#FFFDF6"/><path d="M450,77 l15,8 l15,-8" fill="none" stroke="#E0CDBB" stroke-width="1.4" stroke-opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/><rect x="462" y="34" width="22" height="18" rx="2" fill="#FFFDF6" opacity="0.9"/><rect x="466" y="39" width="14" height="3" fill="#D9C0AE" opacity="0.8"/><rect x="466" y="45" width="10" height="3" fill="#D9C0AE" opacity="0.6"/></g><g transform="matrix(0.866,0.5,0,-1,-316.09,182.5)"><rect x="456" y="104" width="5" height="40" fill="#D9A22E" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(-0.866,0.5,0,-1,399.23,230.5)"><rect x="360" y="104" width="5" height="40" fill="#C9921F" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-144)"><rect x="456" y="360" width="5" height="5" fill="#E8B44A" stroke="#7d5f47" stroke-width="1.2" stroke-opacity="0.1"/></g><g transform="matrix(0.866,0.5,0,-1,-316.09,182.5)"><rect x="461" y="128" width="28" height="12" rx="2" fill="#F2C14E"/><rect x="461" y="134" width="28" height="6" rx="2" fill="#FFDA80" opacity="0.9"/></g></g><g transform="translate(226.89,358)"><ellipse cx="0" cy="1" rx="25" ry="8" fill="#8A5B3A" opacity="0.14"/><path d="M-19,-46 L-15,-2 q15,5 30,0 L19,-46 Z" fill="#CFC3D2"/><path d="M-19,-46 L-13,-2 q6,2 12,2 L-8,-46 Z" fill="#DBD1DE"/><ellipse cx="0" cy="-46" rx="19" ry="7" fill="#BEB1C2"/><ellipse cx="0" cy="-46" rx="14" ry="4.6" fill="#9C90A2"/><path d="M-4,-48 q6,-8 10,-2 q-4,4 -10,2 z" fill="#FFFDF4"/></g><g transform="matrix(0.866,0.5,-0.866,0.5,0,-1)"><polygon points="30,200 150,200 250,330 110,330" fill="#FFF3D6" opacity="0.5"/></g><g class="prop nana" data-target="top" data-tip="나나" data-sub="오늘 요약 한 번에 보기" tabindex="0" role="button" aria-label="나나, 오늘 요약 보기"><g id="nanaBody" transform="translate(0,285) scale(1.1)"><ellipse cx="8" cy="2" rx="48" ry="10" fill="#8A5B3A" opacity="0.17"/><path id="nanaShape" d="M-6,-144 L6,-144 Q19,-144 19,-131 L19,-31 Q19,-20 30,-20 L48,-20 Q60,-20 60,-8 L60,0 L-6,0 Q-19,0 -19,-13 L-19,-131 Q-19,-144 -6,-144 Z" fill="#FF9A3E" stroke="#E0700F" stroke-width="2.4" stroke-opacity="0.5" stroke-linejoin="round"/><path d="M-12,-128 L-12,-17 Q-12,-8 -3,-8 L-3,-8" stroke="#FFD3A6" stroke-width="4.4" fill="none" opacity="0.5" stroke-linecap="round"/><path d="M52,-15 L52,-6" stroke="#FFD3A6" stroke-width="4.4" opacity="0.35" stroke-linecap="round"/><path d="M-19,-86 q-14,-3 -18,-14" stroke="#F58F30" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M19,-88 q16,2 20,-8" stroke="#F58F30" stroke-width="9" fill="none" stroke-linecap="round"/><g id="nanaEyes"><ellipse cx="-4" cy="-106" rx="4.8" ry="6.6" fill="#3B2A20"/><ellipse cx="11" cy="-106" rx="4.8" ry="6.6" fill="#3B2A20"/><circle cx="-2.3" cy="-108.6" r="1.7" fill="#FFFFFF"/><circle cx="12.7" cy="-108.6" r="1.7" fill="#FFFFFF"/></g><ellipse cx="-11.5" cy="-96" rx="5.2" ry="3.4" fill="#F2653F" opacity="0.33"/><ellipse cx="17.5" cy="-96" rx="5.2" ry="3.4" fill="#F2653F" opacity="0.33"/><path d="M1,-95 q4,4 8,0" stroke="#8A4A16" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M36,-150 l3,7 l7,3 l-7,3 l-3,7 l-3,-7 l-7,-3 l7,-3 z" fill="#FFD86B" opacity="0.95"/><path d="M-32,-124 l2,5 l5,2 l-5,2 l-2,5 l-2,-5 l-5,-2 l5,-2 z" fill="#FFD86B" opacity="0.7"/></g><g transform="translate(58,95)"><path d="M0,0 q-10,0 -10,-8 L-10,-30 q0,-9 9,-9 L44,-39 q9,0 9,9 L53,-8 q0,9 -9,9 L12,-0 q2,9 -8,12 q1,-9 -4,-12 z" fill="#FFFFFF" stroke="#F0D9C4" stroke-width="2"/><circle cx="6" cy="-30" r="2.6" fill="#F0A878"/><circle cx="16" cy="-30" r="2.6" fill="#F0A878"/><circle cx="26" cy="-30" r="2.6" fill="#F0A878"/></g></g></svg>
+    </div>
+    <div class="legend">
+      <button class="chip" data-target="blog"><i>🖥</i>모니터·노트북 → 블로그</button>
+      <button class="chip" data-target="popomon"><i>🏆</i>트로피 → 포포몬</button>
+      <button class="chip" data-target="survey"><i>🎁</i>선물상자·커피 → 설문</button>
+      <button class="chip" data-target="delivery"><i>📦</i>택배 상자 → 배송</button>
+      <button class="chip" data-target="mail"><i>📮</i>우체통 → 지메일</button>
+      <button class="chip" data-target="schedule"><i>🗓</i>달력 → 일정</button>
+      <button class="chip" data-target="checklist"><i>✅</i>보드 → 체크리스트</button>
+      <button class="chip" data-target="family"><i>🪴</i>화분·사진 → 가족</button>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="현황 분류"></nav>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#3B3237" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="#3B3237" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="현황 검색 · 예) 애드포스트, 한진, 꽁스타멍" aria-label="현황 검색">
+    </div>
+    <span class="qcount" id="qcount"></span>
+  </div>
+
+  <main id="panels" role="tabpanel"></main>
+
+  <footer class="foot-note">
+    <span>데이터 기준 2026-12-01 06:32 · 나나가 매일 아침 갱신해요</span>
+    <span>웹앱 설치 가능 · 오프라인에서도 열려요</span>
+  </footer>
+</div>
+
+<div id="tip" class="tip" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-bg" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="상세 내용">
+    <button class="modal-x" data-close aria-label="닫기">×</button>
+    <div id="m-body"></div>
+  </div>
+</div>
+
+<script>
+
+/* ============================================================
+   [1] 화면에 뿌릴 데이터 — 매일 이 블록만 갈아끼우면 됩니다.
+   ============================================================ */
+const DASHBOARD_DATA = {
+  "meta": {
+    "updatedAt": "2026-12-01 06:32",
+    "dateLabel": "2026년 12월 1일 (화)",
+    "dateKey": "2026-12-01",
+    "tomorrowLabel": "내일 (12-02)",
+    "greeting": "12월의 첫날이에요, 아름 님",
+    "note": "오늘은 10시 애드포스트 재신청이 먼저예요. 이어서 11시 서로이웃·포포몬, 11시 30분 설문, 17시 이웃 소통까지 제가 챙길게요.",
+    "next": "다음 알림 · 오늘 10:00 애드포스트 재신청"
+  },
+  "weather": {
+    "place": "인천 계양구",
+    "now": "구름 조금 7℃",
+    "feels": "체감 5℃",
+    "day": "낮 12℃ · 밤 3℃ · 강수 0%",
+    "air": "미세먼지 102 나쁨 · 초미세먼지 59 나쁨",
+    "note": "북서풍 9km/h · 습도 85% · 일출 07:28 · 일몰 17:15",
+    "attribution": "&#xF8FF; Weather",
+    "attributionUrl": "https://developer.apple.com/weatherkit/data-source-attribution/",
+    "airAttribution": "AirKorea · 한국환경공단",
+    "airAttributionUrl": "https://www.airkorea.or.kr/"
+  },
+  "kpis": [
+    {
+      "label": "블로그 이웃",
+      "value": "1,699",
+      "unit": "명",
+      "sub": "11-30 하루 +296",
+      "target": "blog",
+      "tone": "sky"
+    },
+    {
+      "label": "애드포스트",
+      "value": "10:00",
+      "unit": "",
+      "sub": "오늘 재신청 D-DAY",
+      "target": "blog",
+      "tone": "orange"
+    },
+    {
+      "label": "포포몬 지원",
+      "value": "17",
+      "unit": "건",
+      "sub": "제출 2 · 취소 2",
+      "target": "popomon",
+      "tone": "mint"
+    },
+    {
+      "label": "경품 설문",
+      "value": "50",
+      "unit": "건",
+      "sub": "13일 누적 · 11:30 루틴",
+      "target": "survey",
+      "tone": "lilac"
+    },
+    {
+      "label": "택배 이동 중",
+      "value": "1",
+      "unit": "건",
+      "sub": "12-01~04 도착 예정",
+      "target": "delivery",
+      "tone": "pink"
+    },
+    {
+      "label": "대댓글",
+      "value": "50",
+      "unit": "건",
+      "sub": "11-30 · 미답변 0",
+      "target": "blog",
+      "tone": "gray"
+    }
+  ],
+  "routines": [
+    {
+      "time": "07:30",
+      "label": "아침 브리핑",
+      "note": "글 배달",
+      "state": "next"
+    },
+    {
+      "time": "10:00",
+      "label": "애드포스트 재신청",
+      "note": "D-DAY",
+      "state": "wait"
+    },
+    {
+      "time": "11:00",
+      "label": "서로이웃 · 포포몬",
+      "note": "후보 24명",
+      "state": "wait"
+    },
+    {
+      "time": "11:30",
+      "label": "경품 설문",
+      "note": "매일 루틴",
+      "state": "wait"
+    },
+    {
+      "time": "17:00",
+      "label": "이웃 소통 댓글",
+      "note": "14곳",
+      "state": "wait"
+    }
+  ],
+  "sections": {
+    "blog": {
+      "icon": "📝",
+      "title": "블로그 · 호이냥호이냥",
+      "desc": "서로이웃 · 댓글 · 새 글 · 애드포스트",
+      "items": [
+        {
+          "id": "b1",
+          "tag": "서로이웃",
+          "tone": "orange",
+          "status": "한도 도달",
+          "title": "11-30 서로이웃 97명 신청",
+          "when": "11:03 ~ 12:25 · 그룹 까꿍",
+          "rows": [
+            [
+              "신청 완료",
+              "97명 (건너뜀 35 · 중복 0)"
+            ],
+            [
+              "한도 팝업",
+              "98번째 후보 hk0113_ 에서 마감"
+            ],
+            [
+              "남은 후보",
+              "24명 · 1순위 hk0113_ (떠나고)"
+            ]
+          ],
+          "note": "자정에 한도가 리셋됐어요. 11시 루틴에서 다시 시작하는데, 후보가 24명뿐이라 100명을 채우려면 새 후보를 더 모아야 해요."
+        },
+        {
+          "id": "b2",
+          "tag": "현황",
+          "tone": "sky",
+          "title": "이웃 1,699명 (+296)",
+          "when": "11-30 하루 · 12:25 1,480 → 17:21 1,699",
+          "rows": [
+            [
+              "새로 수락",
+              "하나준 · 포슬포슬 · 두유형제 · 미냥이 · 호티티 · 핸두핸두"
+            ],
+            [
+              "받은 신청",
+              "얌대니 · 강서구휴대폰성지 · 얼렁뚱땅 (수락은 아름 님 결정)"
+            ]
+          ],
+          "note": "11-30에 신청한 97명이 아직 수락 대기라 오늘 안에 더 늘어날 수 있어요."
+        },
+        {
+          "id": "b3",
+          "tag": "댓글",
+          "tone": "mint",
+          "status": "완료",
+          "title": "11-30 미답변 대댓글 50건 등록",
+          "when": "15:16~15:35 46건 + 16:11~16:20 4건",
+          "rows": [
+            [
+              "1차",
+              "컬러에너지 33 · 대성수산 8 · 미쟝센 1 · 키위스파 4"
+            ],
+            [
+              "2차",
+              "세부 1일차 2 · 키위스파 2"
+            ],
+            [
+              "검증",
+              "2026년 글 미답변 0건 · 중복 0"
+            ]
+          ],
+          "note": "맞방 유도 댓글 2건은 규칙대로 답글을 달지 않았어요."
+        },
+        {
+          "id": "b4",
+          "tag": "새 글",
+          "tone": "lilac",
+          "title": "11-30 새 글 3건 + 꽁스타멍 리뷰",
+          "when": "키위스파 15:11 · 세부 1일차 15:48 · 2일차 16:10 · 꽁스타멍 18:38",
+          "rows": [
+            [
+              "꽁스타멍 리뷰",
+              "글 번호 비공개 · 1,417자 · 사진 17 + 영상 2"
+            ],
+            [
+              "카테고리",
+              "데이트/맛집추천 · 스폰서 배너 삽입"
+            ],
+            [
+              "새 댓글",
+              "계속 추적 중"
+            ]
+          ],
+          "note": "사진·영상은 아름 님이 붙여 올리시면 제가 바로 대댓글 돌게요."
+        },
+        {
+          "id": "b5",
+          "tag": "애드포스트",
+          "tone": "orange",
+          "status": "D-DAY",
+          "title": "오늘 10:00 애드포스트 재신청",
+          "when": "12-01 (화) 10:00 · 알림 예약됨",
+          "rows": [
+            [
+              "경로",
+              "애드포스트 > 미디어 관리 > 미디어 설정 > 검수요청"
+            ],
+            [
+              "배경",
+              "11월 방문자·페이지뷰 부족으로 11-04 보류"
+            ],
+            [
+              "11월 지표",
+              "이웃 1,403 → 1,699명 · 매일 포스팅"
+            ]
+          ],
+          "note": "로그인 상태(호이냥)까지 확인해 뒀어요. 원하시면 신청 클릭까지 대신할게요."
+        }
+      ]
+    },
+    "popomon": {
+      "icon": "🎁",
+      "title": "포포몬 체험단",
+      "desc": "선정 · 리뷰 · 방문 예약",
+      "items": [
+        {
+          "id": "p1",
+          "tag": "리뷰 제출",
+          "tone": "orange",
+          "status": "확정 대기",
+          "title": "꽁스타멍 아프로퐁디르 · 354116",
+          "when": "방문·제출 완료 · 제출기간 ~12-13",
+          "rows": [
+            [
+              "리뷰",
+              "발행 완료 · 전체공개"
+            ],
+            [
+              "글",
+              "1,417자 · 사진 17 + 영상 2 · 전체공개"
+            ],
+            [
+              "미션",
+              "지도·영업시간·협찬 표기·6개월 공개"
+            ]
+          ],
+          "note": "11-30 18:38에 포포몬 '리뷰 링크 제출'까지 끝냈고, 이제 광고주 확정만 남았어요."
+        },
+        {
+          "id": "p2",
+          "tag": "확정 완료",
+          "tone": "mint",
+          "status": "완료",
+          "title": "컬러에너지 패션후르츠즙 · 349205",
+          "when": "11-30 리뷰 확정 완료",
+          "rows": [
+            [
+              "상태",
+              "광고주 확정 · 포인트 10P 유지"
+            ],
+            [
+              "의무",
+              "6개월 전체공개 유지"
+            ]
+          ],
+          "note": "리뷰는 그대로 두시면 돼요. 6개월까지만 공개를 유지해 주세요."
+        },
+        {
+          "id": "p3",
+          "tag": "취소",
+          "tone": "gray",
+          "status": "취소 완료",
+          "title": "꼬랑지마카롱 · 350945",
+          "when": "11-30 18:41 취소 수락",
+          "rows": [
+            [
+              "사유",
+              "선결제 후 페이백 방식 → 아름 님이 거절"
+            ],
+            [
+              "결과",
+              "취소 2건 · 패널티 없음"
+            ]
+          ],
+          "note": "광고주와 미리 합의한 취소라 인플루언서 쪽 이력은 남지 않았어요."
+        },
+        {
+          "id": "p4",
+          "tag": "지원 완료",
+          "tone": "sky",
+          "status": "결과 대기",
+          "title": "어다리횟집 부평점 · 352634",
+          "when": "모집 ~12-03 · 신청 24/5",
+          "rows": [
+            [
+              "상태",
+              "선정 알림 없음"
+            ],
+            [
+              "결과",
+              "모집 마감 다음 날(12-03경)"
+            ]
+          ],
+          "note": "결과가 오면 바로 알려드릴게요."
+        },
+        {
+          "id": "p5",
+          "tag": "배송형",
+          "tone": "lilac",
+          "status": "3건 신청",
+          "title": "11-30 배송형 3건 신청",
+          "when": "지원 완료 팝업까지 확인",
+          "rows": [
+            [
+              "아이엠떡 354673",
+              "설기세트 1.8만 · 57/33 · 리뷰 12-19"
+            ],
+            [
+              "수월경화 354554",
+              "레몬석양 10입 1.6만 · 26/10 · 리뷰 12-17"
+            ],
+            [
+              "오름주가 353372",
+              "딸기와인 2.1만 · 41/50 · 리뷰 12-18"
+            ]
+          ],
+          "note": "모두 순수 무료 배송형이고 배송지는 저장된 주소로 넣었어요."
+        },
+        {
+          "id": "p6",
+          "tag": "진행",
+          "tone": "gray",
+          "title": "지원 17건 · 제출 2 · 취소 2",
+          "rows": [
+            [
+              "심사 대기",
+              "13건 (정말싫다·시나몬이오·워너쉬·오투·울아빠짜장 등)"
+            ],
+            [
+              "계정",
+              "활동온도 39.2℃ · 포인트 10P"
+            ]
+          ],
+          "note": "어제 밤 이후 새 선정 알림은 없었어요. 배송형은 상시선정이라 순서대로 결과가 와요."
+        },
+        {
+          "id": "p7",
+          "tag": "선택 필요",
+          "tone": "pink",
+          "status": "결정",
+          "title": "인천 방문형 후보 3곳",
+          "when": "아름 님 선택 후 신청",
+          "rows": [
+            [
+              "감골오리 계양점 354454",
+              "2.5만 식사권 · 1/10 · 용종동 · 매일 10:30~20:00 · 리뷰 12-24"
+            ],
+            [
+              "이춘명숙성회 354693",
+              "3만 식사권 · 3/10 · 삼산동 · 리뷰 12-14"
+            ],
+            [
+              "천월반점 354796",
+              "2.6만 짬뽕 택1 · 0/30 · 가정동 · 리뷰 12-21"
+            ]
+          ],
+          "note": "셋 중 하나만 말씀해 주시면 바로 신청할게요. 계양구 감골오리가 가장 가까워요."
+        }
+      ]
+    },
+    "survey": {
+      "icon": "☕",
+      "title": "공공기관 경품 설문",
+      "desc": "매일 11:30 · 커피·상품권",
+      "items": [
+        {
+          "id": "s1",
+          "tag": "11-30",
+          "tone": "mint",
+          "status": "5건 완료",
+          "title": "11-30 경품 설문 5건 응모",
+          "when": "11:30 실행분 · 제출 확인",
+          "rows": [
+            [
+              "국토안전관리원",
+              "모바일 커피 125명 · 11-30 마감"
+            ],
+            [
+              "1375 이벤트 01",
+              "BHC 세트 10명 + 컴포즈 5천 150명"
+            ],
+            [
+              "1375 이벤트 03",
+              "투썸 아메리카노 150명 + BBQ 10명"
+            ],
+            [
+              "여성인권진흥원",
+              "카페 5천 200명 · 안내서 독자 조사"
+            ],
+            [
+              "콘텐츠진흥원",
+              "배민 1만 200명 · 발표 12-03"
+            ]
+          ],
+          "note": "제외 6건 · 보류 2건 · 중단 1건은 기록에 사유까지 남겼어요."
+        },
+        {
+          "id": "s2",
+          "tag": "누적",
+          "tone": "sky",
+          "title": "누적 50건 · 13일",
+          "when": "11-18 ~ 11-30",
+          "rows": [
+            [
+              "하루 평균",
+              "3.8건"
+            ],
+            [
+              "제외 기준",
+              "로그인·본인인증·AI 답변 금지·SNS 인증 요구"
+            ]
+          ],
+          "note": "필수 동의만 체크하고 광고성 동의는 하지 않았어요."
+        },
+        {
+          "id": "s3",
+          "tag": "오늘 마감",
+          "tone": "orange",
+          "status": "보류 2건",
+          "title": "오늘 자정 마감 보류 2건",
+          "when": "12-01 24:00 마감",
+          "rows": [
+            [
+              "광진구시설관리공단",
+              "홍보 인지도 · 공지 본문 미노출·대상 확인 실패"
+            ],
+            [
+              "여성인권진흥원",
+              "정책 홍보 인지도 · 참여 링크 미확보"
+            ]
+          ],
+          "note": "11시 30분 실행에서 링크부터 다시 확인해 볼게요."
+        },
+        {
+          "id": "s4",
+          "tag": "발표",
+          "tone": "pink",
+          "title": "12월 발표 일정",
+          "rows": [
+            [
+              "12-03",
+              "콘텐츠진흥원 수요조사 · 배민 1만 200명"
+            ],
+            [
+              "12-04",
+              "1375 캠페인 이벤트 01·03"
+            ],
+            [
+              "12-06",
+              "국가유산진흥원 · 행안부 설문 마감"
+            ],
+            [
+              "12-09",
+              "경기관광 플랫폼 · 컴포즈 500명"
+            ]
+          ],
+          "note": "당첨 문자나 메일이 오면 바로 알려드릴게요."
+        }
+      ]
+    },
+    "delivery": {
+      "icon": "📦",
+      "title": "택배 · 배송",
+      "desc": "이동 중 1건 · 도착 예정",
+      "items": [
+        {
+          "id": "d1",
+          "tag": "배송 중",
+          "tone": "orange",
+          "status": "이동 중",
+          "title": "테무 주문 · 한진 ****3653",
+          "when": "도착 예정 12-01 ~ 12-04",
+          "rows": [
+            [
+              "주문 번호",
+              "#PO-****"
+            ],
+            [
+              "최근 스캔",
+              "11-28 09:34 출발 대기 (CZ3061)"
+            ],
+            [
+              "배송지",
+              "인천 계양구 (상세 주소 비공개)"
+            ],
+            [
+              "참고",
+              "12-04 이후 도착하면 5,300원 크레딧"
+            ]
+          ],
+          "note": "오늘 아침 조회에서도 아직 출발 대기 상태예요. 도착하면 바로 짚어드릴게요."
+        },
+        {
+          "id": "d2",
+          "tag": "환불",
+          "tone": "mint",
+          "status": "완료",
+          "title": "테무 환불 완료",
+          "when": "11-27 11:18 접수 · 간편결제",
+          "rows": [
+            [
+              "상품",
+              "MilanPuffer OUTAIMA"
+            ],
+            [
+              "기간",
+              "영업일 3~5일"
+            ]
+          ],
+          "note": "토스에 입금됐는지 한 번 봐주세요."
+        },
+        {
+          "id": "d3",
+          "tag": "도착 예정",
+          "tone": "lilac",
+          "title": "포포몬 배송형 3건",
+          "when": "선정되면 순서대로 배송",
+          "rows": [
+            [
+              "아이엠떡",
+              "설기세트"
+            ],
+            [
+              "수월경화",
+              "레몬석양 티"
+            ],
+            [
+              "오름주가",
+              "딸기와인"
+            ]
+          ],
+          "note": "선정 알림이 오면 배송 조회를 자동으로 걸어둘게요."
+        }
+      ]
+    },
+    "mail": {
+      "icon": "✉️",
+      "title": "지메일",
+      "desc": "메일 계정 연결됨",
+      "items": [
+        {
+          "id": "m1",
+          "tag": "오늘 스캔",
+          "tone": "sky",
+          "status": "대응 0건",
+          "title": "새 메일 15건 · 전부 광고·알림",
+          "when": "11-30 06:32 ~ 12-01 06:32",
+          "rows": [
+            [
+              "AliExpress",
+              "8건 (최저가·특가·위클리 다이제스트)"
+            ],
+            [
+              "Temu",
+              "3건 (감사 인사·990원 특가·축하합니다)"
+            ],
+            [
+              "기타",
+              "잡아바 1 · YouVersion 1 · Instagram 2"
+            ]
+          ],
+          "note": "사람이 보낸 메일 0 · 결제 알림 0이었고, 스팸으로 간 2건도 광고예요."
+        },
+        {
+          "id": "m2",
+          "tag": "회신 대기",
+          "tone": "orange",
+          "status": "5일째",
+          "title": "외부 기관 사업보고서",
+          "when": "11-25 14:39 발송 → 주소 비공개",
+          "rows": [
+            [
+              "첨부",
+              "2026 사업보고서.hwpx"
+            ],
+            [
+              "회신",
+              "없음 (작년에도 회신 기록 없음)"
+            ]
+          ],
+          "note": "필요하면 간사님께 한 번 더 여쭤볼까요?"
+        },
+        {
+          "id": "m3",
+          "tag": "확인함",
+          "tone": "mint",
+          "status": "조치 없음",
+          "title": "인스타그램 계정 복원 알림",
+          "when": "11-30 08:16 인증 코드 → 08:18 복원",
+          "rows": [
+            [
+              "인증 코드",
+              "3통 받아 확인"
+            ],
+            [
+              "상태",
+              "계정 복원 완료"
+            ]
+          ],
+          "note": "11-30 아침에 확인해서 정리된 건이에요."
+        }
+      ]
+    },
+    "schedule": {
+      "icon": "🗓",
+      "title": "일정 · 마감",
+      "desc": "오늘 마감부터 12월 일정까지",
+      "items": [
+        {
+          "id": "sc1",
+          "tag": "오늘 10:00",
+          "tone": "orange",
+          "status": "D-DAY",
+          "title": "네이버 애드포스트 재신청",
+          "when": "12-01 (화) 10:00 · 알림 예약",
+          "rows": [
+            [
+              "경로",
+              "애드포스트 > 미디어 관리 > 미디어 설정 > 검수요청"
+            ],
+            [
+              "준비",
+              "11월 통계 마감 · 이웃 1,699명"
+            ]
+          ],
+          "note": "10시에 알림 드리고, 원하시면 신청 클릭까지 대신할게요."
+        },
+        {
+          "id": "sc2",
+          "tag": "확인 필요",
+          "tone": "orange",
+          "status": "기한 지남",
+          "title": "회사 하반기 안전교육 수료증",
+          "when": "학습 기간 11-01 ~ 11-30 (어제 마감)",
+          "rows": [
+            [
+              "사이트",
+              "교육 사이트 · 아이디 비공개"
+            ],
+            [
+              "남은 일",
+              "수료증 출력 여부 확인"
+            ]
+          ],
+          "note": "어제가 마감이었어요. 아직 수료증을 못 받으셨으면 오늘 꼭 확인해 주세요."
+        },
+        {
+          "id": "sc3",
+          "tag": "12월",
+          "tone": "mint",
+          "title": "포포몬 마감 일정",
+          "rows": [
+            [
+              "12-03",
+              "어다리횟집 모집 마감 · 결과"
+            ],
+            [
+              "12-13",
+              "꽁스타멍 제출기간 마감"
+            ],
+            [
+              "12-14",
+              "이춘명숙성회 리뷰 마감"
+            ],
+            [
+              "12-17~19",
+              "배송형 3건 리뷰 마감"
+            ]
+          ],
+          "note": "방문형은 예약 → 방문 → 리뷰까지 2주가 필요해요."
+        },
+        {
+          "id": "sc4",
+          "tag": "배송",
+          "tone": "sky",
+          "title": "테무 배송 12-01 시작",
+          "rows": [
+            [
+              "예정",
+              "12-01 ~ 12-04"
+            ],
+            [
+              "조회",
+              "한진 ****3653"
+            ]
+          ],
+          "note": "도착하면 바로 알려드릴게요."
+        }
+      ]
+    },
+    "family": {
+      "icon": "🏠",
+      "title": "가족 · 생활",
+      "desc": "시은 · 가윤 · 계양구 날씨",
+      "items": [
+        {
+          "id": "f1",
+          "tag": "가족",
+          "tone": "pink",
+          "title": "시은 초4 · 가윤 초2",
+          "rows": [
+            [
+              "우리 집",
+              "인천 계양구"
+            ],
+            [
+              "아이들",
+              "시은 · 가윤"
+            ]
+          ],
+          "note": "아이들 영상 편집·업로드 도울 준비 돼 있어요."
+        },
+        {
+          "id": "f2",
+          "tag": "날씨",
+          "tone": "sky",
+          "title": "오늘 계양구 구름 조금 7℃",
+          "rows": [
+            [
+              "낮 / 밤",
+              "12℃ / 3℃ · 강수 0%"
+            ],
+            [
+              "공기",
+              "미세먼지 102 나쁨 · 초미세먼지 59 나쁨"
+            ],
+            [
+              "해",
+              "일출 07:28 · 일몰 17:15"
+            ]
+          ],
+          "note": "미세먼지가 나쁨이에요. 등원길에 마스크 챙기시는 게 좋겠어요."
+        },
+        {
+          "id": "f3",
+          "tag": "생활",
+          "tone": "mint",
+          "title": "이번 주 계양구",
+          "rows": [
+            [
+              "12-02(수)",
+              "흐림 12℃ · 밤부터 비 65%"
+            ],
+            [
+              "12-03(목)",
+              "비 78% · 11℃"
+            ],
+            [
+              "12-04(금)",
+              "구름 조금 10℃ · 아침 0℃"
+            ],
+            [
+              "12-05(토)~06(일)",
+              "비 84~89%"
+            ]
+          ],
+          "note": "수요일 밤부터 우산 챙기시고, 주말 나들이는 실내가 좋겠어요."
+        },
+        {
+          "id": "f4",
+          "tag": "아이들",
+          "tone": "lilac",
+          "title": "아이들 콘텐츠",
+          "rows": [
+            [
+              "시은",
+              "플립클립 애니메이션"
+            ],
+            [
+              "가윤",
+              "로블록스 게임 영상"
+            ]
+          ],
+          "note": "주말에 영상 하나 편집해 둘까요?"
+        }
+      ]
+    }
+  },
+  "checklist": {
+    "title": "오늘의 체크리스트",
+    "hint": "체크는 이 기기에 저장돼요",
+    "today": [
+      {
+        "id": "t1",
+        "text": "10:00 애드포스트 재신청",
+        "owner": "나나",
+        "done": false
+      },
+      {
+        "id": "t2",
+        "text": "11:00 서로이웃 신청 재개",
+        "owner": "나나",
+        "done": false
+      },
+      {
+        "id": "t3",
+        "text": "새 서이추 후보 수집 (24명 남음)",
+        "owner": "나나",
+        "done": false
+      },
+      {
+        "id": "t4",
+        "text": "11:30 경품 설문 루틴",
+        "owner": "나나",
+        "done": false
+      },
+      {
+        "id": "t5",
+        "text": "17:00 이웃 소통 댓글 14곳",
+        "owner": "나나",
+        "done": false
+      },
+      {
+        "id": "t6",
+        "text": "회사 안전교육 수료증 확인",
+        "owner": "아름 님",
+        "done": false
+      },
+      {
+        "id": "t7",
+        "text": "포포몬 방문형 후보 선택",
+        "owner": "결정 필요",
+        "done": false
+      },
+      {
+        "id": "t8",
+        "text": "테무 배송 도착 확인",
+        "owner": "나나",
+        "done": false
+      }
+    ],
+    "tomorrow": [
+      {
+        "id": "m1",
+        "text": "꽁스타멍 리뷰 확정 확인 (~12-13)",
+        "owner": "나나",
+        "done": false
+      },
+      {
+        "id": "m2",
+        "text": "어다리횟집 선정 결과 확인 (12-03)",
+        "owner": "나나",
+        "done": false
+      },
+      {
+        "id": "m3",
+        "text": "컬러에너지 6개월 공개 유지 점검",
+        "owner": "나나",
+        "done": false
+      },
+      {
+        "id": "m4",
+        "text": "배송형 3건 선정 확인",
+        "owner": "나나",
+        "done": false
+      }
+    ]
+  }
+};
+
+/* ============================================================
+   [2] 렌더링 · 인터랙션 (보통 손대지 않아도 됩니다)
+   ============================================================ */
+(function () {
+  "use strict";
+  const D = DASHBOARD_DATA;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const TABS = [
+    { id: "all", label: "전체" },
+    { id: "blog", label: "블로그" },
+    { id: "popomon", label: "포포몬·설문" },
+    { id: "mail", label: "택배·메일" },
+    { id: "schedule", label: "일정·가족" }
+  ];
+  const GROUP = {
+    blog: "blog", popomon: "popomon", survey: "popomon",
+    delivery: "mail", mail: "mail",
+    schedule: "schedule", family: "schedule", checklist: "schedule"
+  };
+  const SEC_ORDER = ["blog", "popomon", "survey", "delivery", "mail", "schedule", "family", "checklist"];
+
+  /* ---- 헤더 · 날씨 ---- */
+  $("#stamp").innerHTML =
+    '<span class="dot"></span>' + esc(D.meta.dateLabel) + " · " + esc(D.meta.updatedAt) + " 기준";
+  $("#hello").innerHTML =
+    "<b>" + esc(D.meta.greeting) + "</b><p>" + esc(D.meta.note) + "</p>" +
+    '<div class="next">' + esc(D.meta.next) + "</div>";
+
+  const w = D.weather;
+  $("#weather").innerHTML =
+    '<div class="wtop"><span class="wnow">' + esc(w.now) + "</span>" +
+    '<span class="wplace">' + esc(w.place) + " · " + esc(w.feels) + "</span></div>" +
+    "<ul><li>" + esc(w.day) + "</li><li>" + esc(w.air) + "</li><li>" + esc(w.note) + "</li></ul>" +
+    '<div class="attr"><a href="' + esc(w.attributionUrl) + '" target="_blank" rel="noopener">' + w.attribution + "</a>" +
+    '<a href="' + esc(w.airAttributionUrl) + '" target="_blank" rel="noopener">' + esc(w.airAttribution) + "</a></div>";
+
+  /* ---- KPI ---- */
+  $("#kpis").innerHTML = D.kpis.map((k) =>
+    '<button class="kpi t-' + esc(k.tone || "orange") + '" data-target="' + esc(k.target) + '">' +
+    '<span class="k-label">' + esc(k.label) + "</span>" +
+    '<span class="k-value">' + esc(k.value) + (k.unit ? "<small>" + esc(k.unit) + "</small>" : "") + "</span>" +
+    '<span class="k-sub">' + esc(k.sub) + "</span></button>").join("");
+
+  /* ---- 탭 ---- */
+  $("#tabs").innerHTML = TABS.map((t, i) =>
+    '<button class="tab" role="tab" id="tab-' + t.id + '" aria-controls="panels" aria-selected="' + (i === 0) + '" ' +
+    'data-tab="' + t.id + '">' + t.label + "</button>").join("");
+
+  /* ---- 섹션 ---- */
+  function itemHTML(it) {
+    const rows = (it.rows || []).map((r) => "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>").join("");
+    return '<article class="item" tabindex="0" role="button" data-id="' + esc(it.id) + '" data-sec="' + esc(it.secKey) + '"' +
+      ' data-search="' + esc([it.title, it.tag, it.when, it.note, (it.rows || []).map((r) => r.join(" ")).join(" "), it.status].join(" ")) + '">' +
+      '<div class="item-top"><span class="tag t-' + esc(it.tone || "orange") + '">' + esc(it.tag) + "</span>" +
+      (it.status ? '<span class="status">' + esc(it.status) + "</span>" : "") + "</div>" +
+      "<h3>" + esc(it.title) + "</h3>" +
+      (it.when ? '<p class="when">' + esc(it.when) + "</p>" : "") +
+      (rows ? '<dl class="rows">' + rows + "</dl>" : "") +
+      (it.note ? '<p class="note">' + esc(it.note) + "</p>" : "") +
+      "</article>";
+  }
+
+  function checklistHTML() {
+    const c = D.checklist;
+    const col = (title, sub, list) => '<div class="check-col"><h3>' + esc(title) +
+      " <span>" + esc(sub) + "</span></h3>" + list.map((it) =>
+        '<label class="check" data-check="' + esc(it.id) + '">' +
+        '<input type="checkbox" data-cid="' + esc(it.id) + '"' + (it.done ? " checked" : "") + ">" +
+        '<span class="c-wrap"><span class="c-text">' + esc(it.text) + "</span>" +
+        '<span class="c-owner' + (it.owner === "결정 필요" || it.owner === "아름 님" ? " need" : "") + '">' + esc(it.owner) + "</span></span></label>").join("") + "</div>";
+    return '<div class="check-wrap">' + col("오늘", c.hint, c.today) + col((D.meta.tomorrowLabel || "내일"), "미리 챙길 것", c.tomorrow) + "</div>" +
+      '<button class="check-reset" id="checkReset">체크 초기화</button>';
+  }
+
+  function routineHTML() {
+    return '<div class="routine">' + D.routines.map((r) => {
+      const b = r.state === "done" ? '<span class="badge">완료</span>' :
+        r.state === "next" ? '<span class="badge next">곧</span>' : '<span class="badge wait">예정</span>';
+      return '<div class="rt"><time>' + esc(r.time) + '</time><span><span class="rt-label">' + esc(r.label) +
+        '</span><span class="rt-note">' + esc(r.note) + "</span></span>" + b + "</div>";
+    }).join("") + "</div>";
+  }
+
+  const panels = $("#panels");
+  panels.innerHTML = SEC_ORDER.map((key) => {
+    if (key === "checklist") {
+      return '<section class="sec" id="sec-checklist" data-sec="checklist">' +
+        '<div class="sec-h"><span class="ic">✅</span><h2>' + esc(D.checklist.title) + "</h2>" +
+        "<p>" + esc(D.meta.dateLabel) + "</p></div>" + checklistHTML() + "</section>";
+    }
+    const s = D.sections[key];
+    if (!s) return "";
+    const items = s.items.map((it) => { it.secKey = key; return itemHTML(it); }).join("");
+    return '<section class="sec" id="sec-' + key + '" data-sec="' + key + '">' +
+      '<div class="sec-h"><span class="ic">' + s.icon + "</span><h2>" + esc(s.title) + "</h2>" +
+      "<p>" + esc(s.desc) + '</p><span class="count">' + s.items.length + "건</span></div>" +
+      '<div class="items">' + items + "</div>" +
+      (key === "schedule" ? '<div style="margin-top:9px">' + routineHTML() + "</div>" : "") +
+      "</section>";
+  }).join("") + '<div class="empty" id="empty">검색 결과가 없어요. 다른 낱말로 찾아보세요.</div>';
+
+  /* ---- 탭 전환 ---- */
+  function setTab(id) {
+    $$(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === id)));
+    $$(".sec").forEach((sec) => {
+      const g = GROUP[sec.dataset.sec] || "all";
+      sec.hidden = !(id === "all" || g === id);
+    });
+    $$(".prop").forEach((p) => {
+      const g = GROUP[p.dataset.target];
+      p.classList.toggle("is-focus", !!g && id !== "all" && g === id);
+    });
+    try { if (history.replaceState) history.replaceState(null, "", "#" + id); } catch (err) { /* file:// 등 */ }
+  }
+
+  /* ---- 이동 ---- */
+  function jump(target) {
+    if (!target) return;
+    if (target === "top") { setTab("all"); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    const el = $("#sec-" + target);
+    if (!el) return;
+    try { if (q.value) { q.value = ""; runSearch(); } } catch (err) { /* 초기화 전 호출 */ }
+    setTab(GROUP[target] || "all");
+    const go = () => {
+      const y = el.getBoundingClientRect().top + window.pageYOffset - 58;
+      window.scrollTo({ top: y, behavior: "smooth" });
+      el.classList.remove("flash");
+      void el.offsetWidth;
+      el.classList.add("flash");
+    };
+    setTimeout(go, 70);
+  }
+
+  /* ---- 툴팁 ---- */
+  const tip = $("#tip");
+  let tipOn = false;
+  function placeTip(e) {
+    const pad = 12, wdt = tip.offsetWidth, hgt = tip.offsetHeight;
+    let x = e.clientX, y = e.clientY;
+    x = Math.max(wdt / 2 + pad, Math.min(window.innerWidth - wdt / 2 - pad, x));
+    if (y - hgt - 18 < 8) { tip.style.transform = "translate(-50%, 10px)"; y = e.clientY; }
+    else { tip.style.transform = "translate(-50%, -116%)"; }
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+  }
+  function showTip(g, e) {
+    const t = g.dataset.tip, s = g.dataset.sub || "";
+    if (!t) return;
+    tip.innerHTML = "<b>" + esc(t) + "</b>" + (s ? "<span>" + esc(s) + "</span>" : "") + "<em>눌러서 바로 가기</em>";
+    tip.classList.add("show"); tipOn = true;
+    placeTip(e);
+  }
+  function hideTip() { tip.classList.remove("show"); tipOn = false; }
+
+  $$(".prop").forEach((g) => {
+    g.addEventListener("pointerenter", (e) => { if (e.pointerType !== "touch") showTip(g, e); });
+    g.addEventListener("pointermove", (e) => { if (tipOn) placeTip(e); });
+    g.addEventListener("pointerleave", hideTip);
+    g.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") showTip(g, e); });
+    g.addEventListener("click", () => { hideTip(); jump(g.dataset.target); });
+    g.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(g.dataset.target); }
+    });
+  });
+  window.addEventListener("scroll", () => { if (tipOn) hideTip(); }, { passive: true });
+
+  /* ---- 모달 ---- */
+  const modal = $("#modal"), mbody = $("#m-body");
+  let lastFocus = null;
+  function findItem(id) {
+    for (const k of SEC_ORDER) {
+      const s = D.sections[k];
+      if (!s) continue;
+      const it = s.items.find((x) => x.id === id);
+      if (it) return { it, key: k, title: s.title };
+    }
+    return null;
+  }
+  function openModal(id) {
+    const found = findItem(id);
+    if (!found) return;
+    const it = found.it;
+    lastFocus = document.activeElement;
+    mbody.innerHTML =
+      '<div class="item-top"><span class="tag t-' + esc(it.tone || "orange") + '">' + esc(it.tag) + "</span>" +
+      (it.status ? '<span class="status">' + esc(it.status) + "</span>" : "") + "</div>" +
+      "<h3>" + esc(it.title) + "</h3>" +
+      (it.when ? '<p class="when">' + esc(it.when) + "</p>" : "") +
+      ((it.rows || []).length ? '<dl class="rows">' + it.rows.map((r) => "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>").join("") + "</dl>" : "") +
+      (it.note ? '<p class="note">' + esc(it.note) + "</p>" : "") +
+      '<p class="foot">' + esc(D.meta.updatedAt) + " 기준 · " + esc(found.title) + " · ESC 또는 바깥을 누르면 닫혀요.</p>";
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    $(".modal-x").focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  modal.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) closeModal();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+  panels.addEventListener("click", (e) => {
+    const card = e.target.closest(".item");
+    if (card) openModal(card.dataset.id);
+  });
+  panels.addEventListener("keydown", (e) => {
+    const card = e.target.closest(".item");
+    if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openModal(card.dataset.id); }
+  });
+
+  $("#kpis").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-target]");
+    if (b) jump(b.dataset.target);
+  });
+  $(".legend").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (b) jump(b.dataset.target);
+  });
+
+  /* ---- 탭 이벤트 ---- */
+  $("#tabs").addEventListener("click", (e) => {
+    const b = e.target.closest(".tab");
+    if (!b) return;
+    setTab(b.dataset.tab);
+    if (q.value) runSearch();
+    const top = panels.getBoundingClientRect().top + window.pageYOffset - 58;
+    if (window.pageYOffset > top) window.scrollTo({ top: top, behavior: "smooth" });
+  });
+  $("#tabs").addEventListener("keydown", (e) => {
+    const b = e.target.closest(".tab");
+    if (!b) return;
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const list = $$(".tab");
+    const i = list.indexOf(b);
+    const n = (i + (e.key === "ArrowRight" ? 1 : list.length - 1)) % list.length;
+    list[n].focus(); setTab(list[n].dataset.tab);
+  });
+
+  /* ---- 검색 ---- */
+  const q = $("#q"), qc = $("#qcount");
+  function runSearch() {
+    const v = q.value.trim().toLowerCase();
+    let shown = 0;
+    $$(".item").forEach((card) => {
+      const hay = (card.dataset.search || "").toLowerCase();
+      const ok = !v || hay.indexOf(v) >= 0;
+      card.style.display = ok ? "" : "none";
+    });
+    $$(".item").forEach((card) => {
+      const sec = card.closest(".sec");
+      if (card.style.display !== "none" && !(sec && sec.hidden)) shown++;
+    });
+    $$(".check").forEach((row) => {
+      const hay = row.textContent.toLowerCase();
+      row.style.display = (!v || hay.indexOf(v) >= 0) ? "" : "none";
+    });
+    $$(".sec").forEach((sec) => {
+      if (sec.dataset.sec === "checklist") return;
+      const visible = $$(".item", sec).some((c) => c.style.display !== "none");
+      const n = $$(".item", sec).length;
+      sec.style.display = (v !== "" && !visible && n > 0) ? "none" : "";
+    });
+    $("#empty").style.display = (v && shown === 0) ? "block" : "none";
+    qc.textContent = v ? shown + "건 찾음" : "";
+  }
+  q.addEventListener("input", runSearch);
+
+  /* ---- 체크리스트 (localStorage) ---- */
+  const KEY = "nana-office-checks:" + (D.meta.dateKey || "today");
+  let canStore = true;
+  try { localStorage.setItem("__nana_probe", "1"); localStorage.removeItem("__nana_probe"); }
+  catch (e) { canStore = false; }
+  function readState() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; }
+  }
+  function writeState(o) {
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* 저장 안 되는 환경 */ }
+  }
+  function applyChecks() {
+    const st = readState();
+    $$(".check input").forEach((box) => {
+      const id = box.dataset.cid;
+      if (Object.prototype.hasOwnProperty.call(st, id)) box.checked = !!st[id];
+      else {
+        const all = D.checklist.today.concat(D.checklist.tomorrow);
+        const found = all.find((x) => x.id === id);
+        box.checked = !!(found && found.done);
+      }
+      box.closest(".check").classList.toggle("done", box.checked);
+    });
+  }
+  applyChecks();
+  panels.addEventListener("change", (e) => {
+    const box = e.target.closest(".check input");
+    if (!box) return;
+    const st = readState();
+    st[box.dataset.cid] = box.checked;
+    writeState(st);
+    box.closest(".check").classList.toggle("done", box.checked);
+    toast(box.checked
+      ? (canStore ? "체크했어요 · 이 기기에 저장됨" : "체크했어요 (이 브라우저는 저장이 안 돼요)")
+      : "체크를 풀었어요");
+  });
+  panels.addEventListener("click", (e) => {
+    if (e.target.id === "checkReset") {
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      applyChecks();
+      toast("체크를 처음 상태로 돌렸어요");
+    }
+  });
+
+  /* ---- 토스트 ---- */
+  let toastTimer = null;
+  function toast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1700);
+  }
+
+  /* ---- 시작 ---- */
+  const h = (location.hash || "").replace("#", "");
+  setTab(TABS.some((t) => t.id === h) ? h : "all");
+})();
+
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
