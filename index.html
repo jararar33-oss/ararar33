@@ -386,10 +386,6 @@ main{padding-top:6px}
 .jb-go{flex:0 0 auto;border:0;border-radius:10px;background:var(--orange);color:#fff;font-weight:800;
   font-size:12px;padding:0 13px;cursor:pointer}
 .jb-go:hover{background:#E2761A}
-.jb-presets{display:flex;flex-wrap:wrap;gap:5px}
-.jb-p{border:1px solid var(--line);background:#FFFDFA;border-radius:999px;padding:5px 10px;
-  font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer;white-space:nowrap;transition:.14s}
-.jb-p:hover{border-color:var(--orange-2);background:var(--orange-soft);color:#B45A12}
 .jb-actions{display:flex;flex-wrap:wrap;gap:5px}
 .jb-actions button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;
   font-size:11px;font-weight:600;color:var(--ink2);cursor:pointer}
@@ -508,13 +504,12 @@ main{padding-top:6px}
       <button class="jb-min" id="jbMin" type="button" aria-label="접기">–</button>
       <button class="jb-x" id="jbX" type="button" aria-label="닫기">×</button>
     </header>
-    <div class="jb-frame" id="jbFrame"><div class="jb-idle"><b>🎧 곡을 골라 주세요</b><span>링크를 붙여넣거나 프리셋을 눌러요</span></div></div>
+    <div class="jb-frame" id="jbFrame"><div class="jb-idle"><b>🎧 곡을 골라 주세요</b><span>위에 유튜브 링크를 붙여넣고 재생을 눌러요</span></div></div>
     <div class="jb-body">
       <form class="jb-form" autocomplete="off">
         <input class="jb-url" type="text" placeholder="유튜브 링크 붙여넣기 · youtu.be / watch?v= / shorts" aria-label="유튜브 링크">
         <button class="jb-go" type="submit">재생</button>
       </form>
-      <div class="jb-presets" data-jb-presets></div>
       <div class="jb-actions">
         <button type="button" class="jb-save" data-jb-save>＋ 저장</button>
         <button type="button" data-jb-stop>⏸ 정지</button>
@@ -1603,29 +1598,7 @@ const DASHBOARD_DATA = {
     "title": "나나 주크박스",
     "desc": "유튜브 링크 붙여넣고 바로 재생",
     "placeholder": "유튜브 링크 · youtu.be / watch?v= / shorts / list=",
-    "hint": "파일로 열면 일부 영상은 임베드가 막힐 수 있어요 · 웹앱(https)에서는 바로 재생돼요",
-    "presets": [
-      {
-        "label": "🚗 출근길 텐션업",
-        "id": "JPg4E4w_ZyE",
-        "title": "2010년대 신나는 댄스곡 모음 · 팡팡플리"
-      },
-      {
-        "label": "✍️ 블로그 집중 BGM",
-        "id": "rmtNOh6GJW8",
-        "title": "집중력 UP 로파이 플레이리스트 · 기몽초"
-      },
-      {
-        "label": "🧸 아이들과 신나는 곡",
-        "id": "dBD54EZIrZo",
-        "title": "핑크퐁 BEST 모음 80분 · 아기상어 외 70곡"
-      },
-      {
-        "label": "🌙 밤에 잔잔한 피아노",
-        "id": "Q-iEfzaikBI",
-        "title": "중간광고 없는 잔잔한 피아노 · Cold Water"
-      }
-    ]
+    "hint": "파일로 열면 일부 영상은 임베드가 막힐 수 있어요 · 웹앱(https)에서는 바로 재생돼요"
   }
 };
 
@@ -1827,10 +1800,9 @@ const DASHBOARD_DATA = {
   }
 
   /* ============================================================
-     [1-2] 나나 주크박스 — 유튜브 링크 · 프리셋 · 내 플레이리스트
+     [1-2] 나나 주크박스 — 유튜브 링크 · 내 플레이리스트
      ============================================================ */
   const JB = D.jukebox || {};
-  const JB_PRESETS = JB.presets || [];
   const JB_KEY = "nana-jukebox:v1";
   let jbSaved = [];
   let jbNow = null;
@@ -1874,25 +1846,17 @@ const DASHBOARD_DATA = {
     if (!it) return "아직 고른 곡이 없어요";
     return it.title || it.id || (it.list ? "플레이리스트 " + it.list : "플레이리스트");
   }
-  function jbPresetHTML() {
-    return JB_PRESETS.map(function (p) {
-      return '<button type="button" class="jb-p" data-jb-play="' + esc(p.id || "") + '" data-jb-list="' + esc(p.list || "") +
-        '" data-jb-title="' + esc(p.title || p.label) + '">' + esc(p.label) + "</button>";
-    }).join("");
-  }
   function jbSavedHTML() {
-    if (!jbSaved.length) return '<li class="jb-empty">아직 저장한 곡이 없어요. 재생한 곡을 <b>저장</b>해 두면 여기서 바로 틀 수 있어요.</li>';
+    if (!jbSaved.length) return '<li class="jb-empty">저장된 곡이 없어요. 위에 유튜브 링크를 붙여넣어 재생한 뒤 ＋ 저장을 눌러 보세요!</li>';
     return jbSaved.map(function (it, i) {
       return '<li class="jb-li"><button type="button" class="jb-play" data-jb-play="' + esc(it.id) + '" data-jb-list="' + esc(it.list) +
         '" data-jb-title="' + esc(it.title) + '" title="' + esc(it.title) + '">' + (it.kind === "list" ? "🎧 " : "▶ ") +
         esc(jbLabel(it)) + '</button><button type="button" class="jb-del" data-jb-del="' + i + '" aria-label="목록에서 빼기">×</button></li>';
     }).join("");
   }
-  function jbRenderPresets() {
-    $$("[data-jb-presets]").forEach(function (el) { el.innerHTML = jbPresetHTML(); });
-  }
   function jbRenderSaved() {
     $$("[data-jb-saved]").forEach(function (el) { el.innerHTML = jbSavedHTML(); });
+    $$("[data-jb-count]").forEach(function (el) { el.textContent = jbSaved.length + "곡"; });
   }
   function jbRenderNow() {
     const label = jbLabel(jbNow);
@@ -1908,7 +1872,7 @@ const DASHBOARD_DATA = {
   }
   function jbStop() {
     const frame = $("#jbFrame");
-    if (frame) frame.innerHTML = '<div class="jb-idle"><b>🎧 곡을 골라 주세요</b><span>링크를 붙여넣거나 프리셋을 눌러요</span></div>';
+    if (frame) frame.innerHTML = '<div class="jb-idle"><b>🎧 곡을 골라 주세요</b><span>위에 유튜브 링크를 붙여넣고 재생을 눌러요</span></div>';
     jbNow = null;
     jbRenderNow();
   }
@@ -1962,13 +1926,12 @@ const DASHBOARD_DATA = {
   function jukeboxSectionHTML() {
     return '<section class="sec" id="sec-jukebox" data-sec="jukebox">' +
       '<div class="sec-h"><span class="ic">🎵</span><h2>' + esc(JB.title || "나나 주크박스") + "</h2>" +
-      "<p>" + esc(JB.desc || "유튜브 링크 붙여넣고 바로 재생") + '</p><span class="count">' + JB_PRESETS.length + "개 프리셋</span></div>" +
+      "<p>" + esc(JB.desc || "유튜브 링크 붙여넣고 바로 재생") + '</p><span class="count" data-jb-count>' + jbSaved.length + "곡</span></div>" +
       '<div class="jb-card">' +
       '<div class="jb-card-top"><span class="jb-eq' + (jbNow ? "" : " paused") + '" aria-hidden="true"><span></span><span></span><span></span></span>' +
       '<span class="jb-now" data-jb-now>' + jbLabel(jbNow) + '</span>' +
       '<button type="button" class="jb-btn2" data-jb-open>플레이어 열기</button></div>' +
       '<form class="jb-form" autocomplete="off"><input class="jb-url" type="text" placeholder="' + esc(JB.placeholder || "유튜브 링크 또는 영상 ID") + '" aria-label="유튜브 링크"><button class="jb-go" type="submit">재생</button></form>' +
-      '<div class="jb-presets" data-jb-presets></div>' +
       '<div class="jb-listwrap"><span class="jb-sub">내 플레이리스트</span><ul class="jb-list" data-jb-saved></ul></div>' +
       '<div class="jb-openrow"><a class="jb-openlink" href="https://www.youtube.com/" target="_blank" rel="noopener">유튜브 앱으로 열기 ↗</a>' +
       '<span class="jb-hint">' + esc(JB.hint || "") + "</span></div>" +
@@ -2287,7 +2250,6 @@ const DASHBOARD_DATA = {
   }
 
   /* ---- 우리 가족 · 주크박스 이벤트 ---- */
-  jbRenderPresets();
   jbRenderSaved();
   jbRenderNow();
 
