@@ -290,29 +290,6 @@ main{padding-top:6px}
 .fm-chip:hover{border-color:var(--line2)}
 .fm-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .fm-sub{display:block;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:4px}
-.fm-energy{margin-bottom:9px}
-.fm-eh{display:flex;align-items:baseline;justify-content:space-between;font-size:11.5px;color:var(--ink2)}
-.fm-eh b{font-size:12.5px;font-weight:800;color:#BE6412;font-variant-numeric:tabular-nums}
-.fm-energy input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;
-  background:transparent;margin:0;cursor:pointer}
-.fm-energy input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:999px;
-  background:linear-gradient(90deg,#FFC58F,#F6E7D8)}
-.fm-energy input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;
-  border-radius:50%;background:#fff;border:3px solid var(--orange);margin-top:-5px;
-  box-shadow:0 2px 6px rgba(200,120,50,.35)}
-.fm-energy input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:#FFC58F}
-.fm-energy input[type=range]::-moz-range-thumb{width:14px;height:14px;border:3px solid var(--orange);
-  border-radius:50%;background:#fff}
-.fm-energy input[type=range]:focus-visible{outline:2px solid var(--orange-2);outline-offset:3px}
-.fm-stats{list-style:none;margin:0 0 9px;padding:0;display:grid;gap:4px}
-.fm-stat{display:grid;grid-template-columns:36px 1fr 24px;align-items:center;gap:6px;
-  font-size:10.5px;color:var(--muted)}
-.fm-stat-l{white-space:nowrap}
-.fm-stat-bar{height:6px;border-radius:999px;background:#F4EAE1;overflow:hidden;display:block}
-.fm-stat-bar i{display:block;height:100%;border-radius:999px;background:#F7B072;transition:width .2s}
-.fm-card.t-sky .fm-stat-bar i{background:#94C4E4}.fm-card.t-lilac .fm-stat-bar i{background:#BCA8E4}
-.fm-card.t-pink .fm-stat-bar i{background:#EDA6B8}.fm-card.t-mint .fm-stat-bar i{background:#8DC9AE}
-.fm-stat b{text-align:right;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}
 .fm-mw{margin-bottom:9px}
 .fm-mlist{display:grid;gap:2px}
 .fm-miss{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:3px 0;cursor:pointer}
@@ -1427,21 +1404,6 @@ const DASHBOARD_DATA = {
           "휴무"
         ],
         "status": "출근",
-        "energy": 80,
-        "stats": [
-          [
-            "체력",
-            82
-          ],
-          [
-            "집중",
-            74
-          ],
-          [
-            "애정",
-            99
-          ]
-        ],
         "missions": [],
         "stampable": false,
         "memoLabel": "한 줄 메모",
@@ -1460,21 +1422,6 @@ const DASHBOARD_DATA = {
           "휴무"
         ],
         "status": "출근",
-        "energy": null,
-        "stats": [
-          [
-            "든든함",
-            96
-          ],
-          [
-            "웃음",
-            88
-          ],
-          [
-            "체력",
-            71
-          ]
-        ],
         "missions": [],
         "stampable": false,
         "memoLabel": "오늘의 한마디",
@@ -1495,21 +1442,6 @@ const DASHBOARD_DATA = {
           "집가는길"
         ],
         "status": "학교",
-        "energy": null,
-        "stats": [
-          [
-            "창의력",
-            97
-          ],
-          [
-            "집중",
-            76
-          ],
-          [
-            "애정",
-            99
-          ]
-        ],
         "missions": [
           [
             "bag",
@@ -1551,21 +1483,6 @@ const DASHBOARD_DATA = {
           "집"
         ],
         "status": "학교",
-        "energy": null,
-        "stats": [
-          [
-            "귀여움",
-            100
-          ],
-          [
-            "호기심",
-            93
-          ],
-          [
-            "애정",
-            99
-          ]
-        ],
         "missions": [
           [
             "bag",
@@ -1683,7 +1600,6 @@ const DASHBOARD_DATA = {
     (FB.members || []).forEach(function (m) {
       o.members[m.id] = {
         status: m.status || "",
-        energy: typeof m.energy === "number" ? Math.round(m.energy / 5) * 5 : 80,
         memo: "", missions: {}, stamps: 0
       };
     });
@@ -1703,7 +1619,6 @@ const DASHBOARD_DATA = {
       if (typeof s.stamps === "number" && s.stamps >= 0) st.members[id].stamps = Math.min(999, Math.floor(s.stamps));
       if (!sameDay) return;
       if (typeof s.status === "string") st.members[id].status = s.status;
-      if (typeof s.energy === "number") st.members[id].energy = Math.max(0, Math.min(100, Math.round(s.energy / 5) * 5));
       if (s.missions && typeof s.missions === "object") st.members[id].missions = famMissionsClean(famMember(id), s.missions);
     });
     (FB.members || []).forEach(function (m) {
@@ -1719,7 +1634,7 @@ const DASHBOARD_DATA = {
     try { localStorage.setItem(FAM_KEY, JSON.stringify(famState)); } catch (e) {}
   }
   function famM(id) {
-    if (!famState.members[id]) famState.members[id] = { status: "", energy: 80, memo: "", missions: {}, stamps: 0 };
+    if (!famState.members[id]) famState.members[id] = { status: "", memo: "", missions: {}, stamps: 0 };
     return famState.members[id];
   }
   function famStampTotal() {
@@ -1732,16 +1647,6 @@ const DASHBOARD_DATA = {
       return '<button type="button" class="fm-chip ' + meta.cls + (on ? " on" : "") + '" data-status="' + esc(m.id) + '" data-val="' + esc(x) + '" aria-pressed="' + on + '">' +
         (meta.ic ? '<span class="ic" aria-hidden="true">' + meta.ic + "</span>" : "") + esc(x) + "</button>";
     }).join("");
-  }
-  function famStats(m) {
-    const st = famM(m.id);
-    return '<ul class="fm-stats">' + (m.stats || []).map(function (p) {
-      let v = p[1];
-      if (m.id === "mom" && p[0] === "체력" && typeof st.energy === "number") v = st.energy;
-      v = Math.max(0, Math.min(100, Number(v) || 0));
-      return '<li class="fm-stat" data-stat="' + esc(p[0]) + '"><span class="fm-stat-l">' + esc(p[0]) + '</span>' +
-        '<span class="fm-stat-bar"><i style="width:' + v + '%"></i></span><b>' + v + "</b></li>";
-    }).join("") + "</ul>";
   }
   function famMissions(m) {
     if (!m.missions || !m.missions.length) return "";
@@ -1766,19 +1671,13 @@ const DASHBOARD_DATA = {
       '" placeholder="' + esc(m.memoPlaceholder || "") + '"></label>';
   }
   function famCard(m) {
-    const st = famM(m.id);
-    const energy = typeof st.energy === "number" ? Math.round(st.energy / 5) * 5 : 80;
     return '<article class="fm-card t-' + esc(m.tone || "orange") + '" data-fam="' + esc(m.id) + '">' +
       '<div class="fm-top"><span class="fm-av">' + (FAM_AVATAR[m.id] || "") + '</span>' +
       '<span class="fm-id"><span class="fm-name">' + esc(m.name) + (m.lv ? "<em>" + esc(m.lv) + "</em>" : "") + '</span>' +
       '<span class="fm-title">' + esc(m.title) + "</span></span></div>" +
       '<div class="fm-mood" role="group" aria-label="' + esc(m.name) + ' 오늘의 동선">' +
       '<span class="fm-sub fm-mood-h">오늘의 동선</span>' + famChips(m) + "</div>" +
-      (typeof m.energy === "number"
-        ? '<div class="fm-energy"><div class="fm-eh"><span>오늘의 에너지</span><b data-energy-view="' + esc(m.id) + '">' + energy + "%</b></div>" +
-          '<input type="range" min="0" max="100" step="5" value="' + energy + '" data-energy="' + esc(m.id) + '" aria-label="오늘의 에너지"></div>'
-        : "") +
-      famStats(m) + famMissions(m) + famStamps(m) + famMemo(m) + "</article>";
+      famMissions(m) + famStamps(m) + famMemo(m) + "</article>";
   }
   function familyStatusHTML() {
     const noteCfg = FB.note || {};
@@ -2340,26 +2239,6 @@ const DASHBOARD_DATA = {
   document.addEventListener("input", function (e) {
     const t = e.target;
     if (!t || !t.closest) return;
-    const en = t.closest("[data-energy]");
-    if (en) {
-      const id = en.getAttribute("data-energy");
-      const v = Math.max(0, Math.min(100, parseInt(en.value, 10) || 0));
-      famM(id).energy = v;
-      famSave();
-      const view = document.querySelector('[data-energy-view="' + id + '"]');
-      if (view) view.textContent = v + "%";
-      const card = en.closest(".fm-card");
-      if (card) {
-        const stat = card.querySelector('.fm-stat[data-stat="체력"]');
-        if (stat) {
-          const bar = stat.querySelector("i");
-          const num = stat.querySelector("b");
-          if (bar) bar.style.width = v + "%";
-          if (num) num.textContent = v;
-        }
-      }
-      return;
-    }
     const me = t.closest("[data-memo]");
     if (me) {
       famM(me.getAttribute("data-memo")).memo = me.value.slice(0, 60);
